@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "versionCode": 3,
+  "apkUrl": "https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk",
+  "notes": "Auto-update otomatis di dalam aplikasi (1 tap perbarui), UI lebih segar, botol minum custom sampai 3L, dan notifikasi Android prioritas tinggi."
+}
