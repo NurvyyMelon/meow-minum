@@ -1,0 +1,87 @@
+name: Build MeowMinum Signed Android APK & Play Store AAB
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web assets into www/
+        run: npm run prepare:www
+
+      - name: Add Capacitor Android project
+        run: npx cap add android
+
+      - name: Configure Android manifest, signing, meow sound, and icons
+        run: npm run configure:android
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Decode permanent Android release keystore
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_B64" | base64 --decode > "$GITHUB_WORKSPACE/android/app/meowminum-release.p12"
+          ls -la "$GITHUB_WORKSPACE/android/app/meowminum-release.p12"
+
+      - name: Build Signed Release APK & Play Store AAB
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/meowminum-release.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: Verify APK signature & copy release files
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk MeowMinum.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab MeowMinum.aab
+          keytool -printcert -jarfile MeowMinum.apk | head -n 12
+
+      - name: Upload APK & AAB build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeowMinum-Release-v2.0.0
+          path: |
+            MeowMinum.apk
+            MeowMinum.aab
+
+      - name: Publish MeowMinum.apk & MeowMinum.aab to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v2.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" MeowMinum.apk MeowMinum.aab --clobber
+          else
+            gh release create "$TAG" MeowMinum.apk MeowMinum.aab \
+              --title "MeowMinum v2.0.0 (Signed Release APK + Play Store AAB)" \
+              --notes "Update besar v2.0.0: Desain Play-Store-grade (ilustrasi layar penuh Sakura/Kyoto/Pink/Tokyo/Aqua, wadah minum SVG kustom, font Fredoka, bola ombak air), tanda tangan Release permanen (anti bentrok untuk semua update berikutnya!), dan file MeowMinum.aab siap Google Play Store."
+          fi

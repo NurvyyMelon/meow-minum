@@ -1,0 +1,6 @@
+{
+  "version": "2.0.0",
+  "versionCode": 10,
+  "apkUrl": "https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk",
+  "notes": "MeowMinum v2.0.0: Desain baru setara Play Store (ilustrasi layar penuh Sakura/Kyoto/Pink/Tokyo/Aqua, ikon wadah SVG buatan tangan, font Fredoka, bola ombak air) + tanda tangan permanen Release APK (anti bentrok saat update) + bundle Play Store (.aab)!"
+}
