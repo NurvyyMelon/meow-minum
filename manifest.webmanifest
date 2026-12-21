@@ -1,0 +1,47 @@
+{
+  "name": "MeowMinum — Kucing Pengingat Minum",
+  "short_name": "MeowMinum",
+  "description": "Aplikasi pengingat minum air dengan kucing pixel lucu, jadwal custom, tracker harian, dan suara meong.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf8f0",
+  "theme_color": "#0e9ad0",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat Minum +250 ml",
+      "short_name": "+250 ml",
+      "description": "Langsung catat segelas air 250 ml",
+      "url": "./index.html?quickDrink=250",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

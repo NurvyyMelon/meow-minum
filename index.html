@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="aqua">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdf8f0" id="meta-theme-color">
+  <meta name="description" content="MeowMinum — Aplikasi pengingat minum air dengan kucing pixel lucu, pilihan tema Sakura/Pink/Jejepangan, botol minum custom, dan alarm meong.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeowMinum">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>MeowMinum — Kucing Pengingat Minum</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon-192.png" alt="MeowMinum" width="38" height="38">
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title">MeowMinum</h1>
+            <span class="version-pill" id="mode-pill">v1.3</span>
+          </div>
+          <p class="brand-date" id="today-date">Hari ini</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn icon-btn-install" id="btn-install" hidden title="Pasang ke Home Screen">
+          <span aria-hidden="true">📲</span>
+          <span class="btn-label-sm">Pasang</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme-quick" title="Ganti tema tampilan">
+          <span id="theme-quick-icon" aria-hidden="true">🎨</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sound-toggle" aria-pressed="true" title="Suara meong aktif">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-notif-quick" title="Status notifikasi">
+          <span id="notif-icon" aria-hidden="true">🔔</span>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- TAB 1: BERANDA -->
+      <section class="tab-panel is-active" id="tab-home" data-tab-panel="home" aria-label="Beranda">
+        <!-- One-Tap PWA Install Card -->
+        <div class="install-hero" id="install-hero" hidden>
+          <div class="install-hero-row">
+            <img class="install-hero-icon" src="./icons/icon-192.png" alt="" width="44" height="44">
+            <div class="install-hero-copy">
+              <strong>Pasang MeowMinum ke HP</strong>
+              <p id="install-hero-desc">Pasang di Home Screen biar kayak aplikasi beneran &amp; bisa offline!</p>
+            </div>
+            <button type="button" class="history-del" id="btn-dismiss-install" aria-label="Tutup">✕</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-install-hero">
+            📲 Pasang Aplikasi Sekarang
+          </button>
+        </div>
+
+        <!-- In-App Auto-Update Banner -->
+        <div class="update-banner" id="update-banner" hidden role="status">
+          <div class="update-banner-top">
+            <span class="update-pill">✨ Update Baru <span id="update-ver-label">v1.3.0</span></span>
+            <button type="button" class="history-del" id="btn-dismiss-update" aria-label="Nanti saja">✕</button>
+          </div>
+          <p class="update-notes" id="update-notes">Versi baru MeowMinum sudah siap diunduh!</p>
+          <div class="update-actions">
+            <a class="btn btn-primary btn-sm" id="btn-update-download" href="https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk" target="_blank" rel="noopener noreferrer">
+              ⬇️ Update Sekarang
+            </a>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-update-later">Nanti</button>
+          </div>
+        </div>
+
+        <!-- Active Due Reminder Banner -->
+        <div class="due-banner" id="due-banner" hidden role="alert">
+          <div class="due-banner-top">
+            <span class="due-pill">⏰ Waktunya Minum!</span>
+            <span class="due-time" id="due-time-label">10:00</span>
+          </div>
+          <p class="due-msg" id="due-msg">Mochi ngingetin: yuk minum air sekarang cuy!</p>
+          <div class="due-actions">
+            <button type="button" class="btn btn-primary" id="btn-due-drink">
+              💧 Sudah Minum (+<span id="due-ml-label">250</span> ml)
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-due-snooze">
+              Tunda 10 mnt
+            </button>
+          </div>
+        </div>
+
+        <!-- Cat Companion Card -->
+        <article class="card cat-card" id="cat-card">
+          <div class="theme-petals" aria-hidden="true"></div>
+          <div class="cat-card-head">
+            <div class="mood-badge" id="mood-badge">
+              <span class="mood-dot" id="mood-dot"></span>
+              <span id="mood-text">Senang</span>
+            </div>
+            <div class="next-pill" id="next-reminder-pill">
+              ⏰ <span id="next-reminder-text">Memuat jadwal...</span>
+            </div>
+          </div>
+
+          <!-- Speech Bubble -->
+          <div class="speech-bubble" id="cat-speech" aria-live="polite">
+            Meong! Ayo jaga hidrasi hari ini cuy! 💧
+          </div>
+
+          <!-- Pixel Cat Stage with Time-of-Day + Theme Habitat -->
+          <div class="cat-stage-wrap">
+            <div class="cat-stage" id="cat-stage" data-sky="day">
+              <div class="sky-decor" aria-hidden="true"></div>
+              <canvas
+                id="cat-canvas"
+                width="288"
+                height="288"
+                role="button"
+                tabindex="0"
+                aria-label="Elus kucing pixel"
+              ></canvas>
+            </div>
+            <div class="cat-footer-row">
+              <p class="cat-caption">
+                <strong id="cat-name-display">Mochi</strong>
+                <span class="dot-sep">&bull;</span>
+                <span>Tap kucing buat elus 🐾</span>
+              </p>
+              <div class="mini-coat-dots" id="mini-coat-dots" role="group" aria-label="Ganti warna kucing cepat"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Daily Hydration Tracker Card (Redesigned!) -->
+        <article class="card tracker-card">
+          <div class="tracker-banner-head">
+            <div>
+              <span class="section-eyebrow">Target Hidrasi Harian</span>
+              <h2 class="card-title" id="milestone-title">Ayo Mulai Segelas! 💧</h2>
+            </div>
+            <div class="tracker-badges">
+              <span class="streak-chip" id="streak-chip">🔥 0 hr</span>
+              <button type="button" class="edit-target-pill" id="btn-quick-target" title="Ubah target harian">
+                🎯 Edit
+              </button>
+            </div>
+          </div>
+
+          <div class="tracker-hero-box">
+            <!-- Circular Progress Ring -->
+            <div class="ring-wrap" id="ring-wrap" style="--pct: 0">
+              <div class="ring-inner">
+                <span class="ring-pct" id="pct-badge">0%</span>
+                <span class="ring-sub" id="cups-display">0/8 gls</span>
+              </div>
+            </div>
+
+            <!-- Rich Stats Column -->
+            <div class="tracker-stats">
+              <p class="tracker-big-num">
+                <strong id="consumed-ml">0</strong>
+                <span>/ <span id="target-ml-display">2.000</span> ml</span>
+              </p>
+              <div class="water-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="water-meter">
+                <div class="water-fill" id="water-fill" style="width: 0%">
+                  <span class="water-wave"></span>
+                </div>
+              </div>
+              <div class="milestone-dots" id="milestone-dots" aria-hidden="true">
+                <span data-ms="25">25%</span>
+                <span data-ms="50">50%</span>
+                <span data-ms="75">75%</span>
+                <span data-ms="100">100%</span>
+              </div>
+              <p class="tracker-remaining" id="remaining-text">Sisa 2.000 ml lagi hari ini</p>
+            </div>
+          </div>
+
+          <!-- Bottles / Drink Containers Section -->
+          <div class="bottles-section">
+            <div class="bottles-head">
+              <span class="section-eyebrow">Pilih Botol / Wadah Minum</span>
+              <button type="button" class="link-btn" id="btn-manage-bottles">
+                ⚙️ Atur Botol
+              </button>
+            </div>
+
+            <div class="bottle-grid" id="bottle-grid"></div>
+          </div>
+
+          <!-- Quick Flexible Stepper -->
+          <div class="custom-stepper-box">
+            <div class="stepper-copy">
+              <span class="stepper-label">Takaran Bebas</span>
+              <span class="stepper-hint">Tap + / − sesuka kamu sampai 3.000 ml</span>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-circle" id="btn-step-minus" aria-label="Kurangi 50 ml">−</button>
+              <button type="button" class="step-add-btn" id="btn-step-add">
+                💧 +<span id="stepper-ml-val">250</span> ml
+              </button>
+              <button type="button" class="step-circle" id="btn-step-plus" aria-label="Tambah 50 ml">+</button>
+            </div>
+          </div>
+
+          <div class="tracker-footer">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-undo" disabled>
+              ↩️ Batalkan terakhir
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-test-quick">
+              🐾 Tes Meong
+            </button>
+          </div>
+        </article>
+
+        <!-- Today's Drink History -->
+        <article class="card history-card">
+          <div class="card-head-row">
+            <h2 class="card-title">Catatan Minum Hari Ini</h2>
+            <span class="count-pill" id="history-count">0 kali</span>
+          </div>
+          <ul class="history-list" id="history-list"></ul>
+          <p class="empty-hint" id="history-empty">Belum ada catatan minum hari ini. Yuk mulai segelas dulu!</p>
+        </article>
+      </section>
+
+      <!-- TAB 2: JADWAL -->
+      <section class="tab-panel" id="tab-schedule" data-tab-panel="schedule" aria-label="Jadwal Minum">
+        <article class="card">
+          <h2 class="card-title">Tambah Jam Pengingat</h2>
+          <p class="card-sub">Tap kotak jam di bawah untuk pilih waktu pengingat dengan mudah.</p>
+          <form class="schedule-form" id="schedule-form">
+            <div class="form-row-2">
+              <div class="field">
+                <span class="field-label">Jam Pengingat</span>
+                <button type="button" class="time-trigger-btn" id="btn-open-time-picker" aria-label="Pilih jam pengingat">
+                  <span class="time-trigger-icon" aria-hidden="true">⏰</span>
+                  <span class="time-trigger-val" id="sched-time-display">09:00</span>
+                  <span class="time-trigger-caret" aria-hidden="true">▾</span>
+                </button>
+                <input type="hidden" id="input-sched-time" value="09:00">
+              </div>
+              <label class="field">
+                <span class="field-label">Takaran (ml)</span>
+                <input type="number" id="input-sched-ml" min="50" max="2000" step="50" value="250" required>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Label (opsional)</span>
+              <input type="text" id="input-sched-label" maxlength="36" placeholder="Misal: Bangun tidur, Habis makan siang">
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">+ Tambah Jadwal Minum</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-title">Daftar Jadwal Kamu</h2>
+              <p class="card-sub" id="sched-summary">0 jadwal aktif</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-simulate-reminder">
+              🔔 Tes Alarm
+            </button>
+          </div>
+          <ul class="schedule-list" id="schedule-list"></ul>
+          <p class="empty-hint" id="schedule-empty" hidden>Belum ada jadwal. Tambahkan jam minum di atas ya!</p>
+          <div class="card-foot-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-schedules">
+              🔄 Kembalikan Jadwal Default
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: KUCING & PENGATURAN -->
+      <section class="tab-panel" id="tab-cat" data-tab-panel="cat" aria-label="Kucing dan Pengaturan">
+        <!-- Theme Picker Card -->
+        <article class="card">
+          <div class="card-head-row" style="margin-bottom: 4px;">
+            <div>
+              <h2 class="card-title">Tema Tampilan 🎨</h2>
+              <p class="card-sub">Pilih nuansa favoritmu: Sakura, Pink Kawaii, Jejepangan, Aqua, atau Tokyo Night!</p>
+            </div>
+          </div>
+          <div class="theme-grid" id="theme-grid" role="group" aria-label="Pilih tema aplikasi"></div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">Kucing Pengingat Kamu</h2>
+          <p class="card-sub">Pilih warna bulu pixel-cat dan kasih nama kesayanganmu.</p>
+
+          <label class="field" style="margin-top: 10px;">
+            <span class="field-label">Nama Kucing</span>
+            <input type="text" id="input-cat-name" maxlength="18" placeholder="Mochi">
+          </label>
+
+          <div class="field" style="margin-top: 10px;">
+            <span class="field-label">Warna Bulu (Pixel Cat)</span>
+            <div class="coat-grid" id="coat-grid" role="group" aria-label="Pilih warna kucing"></div>
+          </div>
+        </article>
+
+        <!-- Target Card (Upgraded!) -->
+        <article class="card" id="target-settings-card">
+          <div class="card-head-row" style="margin-bottom: 4px;">
+            <div>
+              <h2 class="card-title">Target Hidrasi Harian 🎯</h2>
+              <p class="card-sub">Atur target harian sesuai kebutuhanmu.</p>
+            </div>
+            <span class="target-live-badge" id="target-live-badge">2.000 ml</span>
+          </div>
+
+          <div class="target-equiv-box">
+            <span id="target-equiv-text">≈ 8 gelas (250 ml) • 2 tumbler 1L</span>
+          </div>
+
+          <input type="range" class="target-slider" id="input-target-range" min="1000" max="4500" step="100" value="2000">
+
+          <div class="preset-row" id="target-presets">
+            <button type="button" class="preset-btn" data-target="1500"><strong>1,5 L</strong><span>6 gls</span></button>
+            <button type="button" class="preset-btn" data-target="2000"><strong>2,0 L</strong><span>8 gls</span></button>
+            <button type="button" class="preset-btn" data-target="2500"><strong>2,5 L</strong><span>10 gls</span></button>
+            <button type="button" class="preset-btn" data-target="3000"><strong>3,0 L</strong><span>12 gls</span></button>
+          </div>
+
+          <label class="field" style="margin-top: 10px;">
+            <span class="field-label">Atau ketik angka custom (ml)</span>
+            <div class="inline-input-row">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-target-minus">−100</button>
+              <input type="number" id="input-target-ml" min="500" max="6000" step="100" value="2000">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-target-plus">+100</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-target">Simpan</button>
+            </div>
+          </label>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">Notifikasi &amp; Alarm Kucing</h2>
+          <div class="setting-row">
+            <div>
+              <strong>Efek Suara Meong &amp; Air</strong>
+              <p class="setting-desc">Bunyikan suara meong lucu saat jadwal minum tiba.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Getar HP (Vibrate)</strong>
+              <p class="setting-desc">Getarkan HP saat pengingat muncul.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-vibrate" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="notif-box">
+            <div class="notif-box-row">
+              <div>
+                <strong>Status Notifikasi HP</strong>
+                <p class="setting-desc" id="notif-status-text">Memeriksa izin notifikasi...</p>
+              </div>
+              <span class="status-chip" id="notif-status-chip">...</span>
+            </div>
+
+            <div class="native-diag" id="native-diag" hidden>
+              <div class="diag-row">
+                <span>Alarm Tepat Waktu (Exact)</span>
+                <span class="status-chip" id="exact-alarm-chip">...</span>
+              </div>
+              <div class="diag-row">
+                <span>Jadwal Terdaftar di Sistem HP</span>
+                <strong id="native-pending-count">0 alarm</strong>
+              </div>
+              <button type="button" class="btn btn-warn btn-sm btn-full" id="btn-exact-alarm" hidden>
+                ⚡ Izinkan Alarm Tepat Waktu (Android)
+              </button>
+            </div>
+
+            <div class="notif-btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-enable-notif">
+                🔔 Aktifkan Notifikasi
+              </button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif-now">
+                🔔 Tes Sekarang
+              </button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif">
+                🐾 Tes Background (5 dtk)
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head-row" style="margin-bottom: 6px;">
+            <div>
+              <h2 class="card-title">Versi Aplikasi &amp; Update</h2>
+              <p class="card-sub" id="app-version-label">Versi terpasang: v1.3.0</p>
+            </div>
+            <span class="status-chip is-ok" id="update-status-chip">Terbaru</span>
+          </div>
+          <p class="setting-desc" id="update-status-desc" style="margin-bottom: 10px;">
+            Aplikasi otomatis mengecek versi baru saat kamu online.
+          </p>
+          <div class="notif-btn-row">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-check-update">
+              🔄 Cek Update Sekarang
+            </button>
+            <a class="btn btn-primary btn-sm" id="btn-settings-update-dl" href="https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk" target="_blank" rel="noopener noreferrer" hidden>
+              ⬇️ Download Update
+            </a>
+          </div>
+        </article>
+
+        <article class="card install-guide-card">
+          <h2 class="card-title">Pasang ke Home Screen HP</h2>
+          <ul class="guide-list">
+            <li><strong>Android (Chrome):</strong> Tap ikon menu ⋮ lalu pilih <em>"Install app"</em> atau <em>"Add to Home screen"</em>.</li>
+            <li><strong>iPhone (Safari):</strong> Tap ikon Share ⬆️ lalu pilih <em>"Add to Home Screen"</em>.</li>
+            <li><strong>Versi APK Android:</strong> Mendukung alarm background penuh + suara meong bawaan walau aplikasi ditutup.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-btn is-active" data-tab="home" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="schedule">
+        <span class="nav-icon" aria-hidden="true">⏰</span>
+        <span>Jadwal</span>
+        <span class="nav-badge" id="nav-due-badge" hidden>!</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cat">
+        <span class="nav-icon" aria-hidden="true">🐱</span>
+        <span>Kucing</span>
+      </button>
+    </nav>
+
+    <!-- Custom Themed Time Picker Bottom Sheet (Replaces Ugly Native Android Dialog!) -->
+    <div class="modal-backdrop" id="time-modal" hidden role="dialog" aria-modal="true" aria-labelledby="time-modal-title">
+      <div class="modal-sheet time-modal-sheet">
+        <div class="modal-head">
+          <h2 class="card-title" id="time-modal-title">Pilih Jam Pengingat ⏰</h2>
+          <button type="button" class="history-del" id="btn-close-time-modal" aria-label="Tutup">✕</button>
+        </div>
+
+        <!-- Digital Clock Display with Crisp Tap-to-Adjust Columns -->
+        <div class="tp-clock-box">
+          <div class="tp-col">
+            <span class="tp-col-label">Jam</span>
+            <button type="button" class="tp-arrow" id="tp-hour-up" aria-label="Tambah 1 jam">▲</button>
+            <div class="tp-digit" id="tp-hour-val">09</div>
+            <button type="button" class="tp-arrow" id="tp-hour-down" aria-label="Kurangi 1 jam">▼</button>
+          </div>
+          <div class="tp-colon" aria-hidden="true">:</div>
+          <div class="tp-col">
+            <span class="tp-col-label">Menit</span>
+            <button type="button" class="tp-arrow" id="tp-min-up" aria-label="Tambah 5 menit">▲</button>
+            <div class="tp-digit" id="tp-min-val">00</div>
+            <button type="button" class="tp-arrow" id="tp-min-down" aria-label="Kurangi 5 menit">▼</button>
+          </div>
+        </div>
+
+        <!-- Quick Minute Step Chips -->
+        <div class="tp-min-chips" id="tp-min-chips">
+          <button type="button" class="tp-chip" data-set-min="0">:00</button>
+          <button type="button" class="tp-chip" data-set-min="15">:15</button>
+          <button type="button" class="tp-chip" data-set-min="30">:30</button>
+          <button type="button" class="tp-chip" data-set-min="45">:45</button>
+          <button type="button" class="tp-chip" id="tp-min-plus1">+1 mnt</button>
+        </div>
+
+        <!-- Quick Preset Hours -->
+        <div class="tp-presets-wrap">
+          <span class="section-eyebrow">Jam Populer</span>
+          <div class="tp-preset-grid" id="tp-preset-grid">
+            <button type="button" class="tp-preset" data-preset-time="07:00">🌅 07:00</button>
+            <button type="button" class="tp-preset" data-preset-time="09:00">☀️ 09:00</button>
+            <button type="button" class="tp-preset" data-preset-time="11:30">🌤️ 11:30</button>
+            <button type="button" class="tp-preset" data-preset-time="13:00">🍱 13:00</button>
+            <button type="button" class="tp-preset" data-preset-time="15:30">🍵 15:30</button>
+            <button type="button" class="tp-preset" data-preset-time="18:00">🌇 18:00</button>
+            <button type="button" class="tp-preset" data-preset-time="20:00">🌙 20:00</button>
+            <button type="button" class="tp-preset" data-preset-time="21:30">✨ 21:30</button>
+          </div>
+        </div>
+
+        <div class="tp-actions">
+          <button type="button" class="btn btn-soft" id="btn-time-cancel">Batal</button>
+          <button type="button" class="btn btn-primary" id="btn-time-apply">✓ Pilih Jam Ini</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Modal: Quick Theme Picker -->
+    <div class="modal-backdrop" id="theme-modal" hidden role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 class="card-title" id="theme-modal-title">Pilih Tema Favoritmu 🎨</h2>
+          <button type="button" class="history-del" id="btn-close-theme-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub">Langsung ubah suasana aplikasi sesuai gaya kamu!</p>
+        <div class="theme-grid" id="theme-modal-grid" style="margin-top: 12px;"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Modal: Add / Manage Custom Bottle -->
+    <div class="modal-backdrop" id="bottle-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bottle-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 class="card-title" id="bottle-modal-title">Tambah Botol Minum Custom</h2>
+          <button type="button" class="history-del" id="btn-close-bottle-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub">Bikin tombol cepat untuk botol minum favoritmu (misal 500 ml, 750 ml, 1 liter, 1,5 liter, dll).</p>
+
+        <form class="bottle-form" id="bottle-form">
+          <div class="field">
+            <span class="field-label">Pilih Ikon Wadah</span>
+            <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Pilih ikon botol"></div>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Nama Botol / Wadah</span>
+            <input type="text" id="input-bottle-name" maxlength="20" placeholder="Misal: Tumbler 1L" required>
+          </label>
+
+          <div class="field">
+            <div class="field-label-row">
+              <span class="field-label">Ukuran Volume (ml)</span>
+              <strong class="volume-preview" id="bottle-ml-preview">600 ml</strong>
+            </div>
+            <input type="range" id="input-bottle-range" min="50" max="2000" step="50" value="600">
+            <div class="inline-input-row" style="margin-top: 6px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-modal-ml-minus">−100</button>
+              <input type="number" id="input-bottle-ml" min="50" max="3000" step="50" value="600" required>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-modal-ml-plus">+100</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">+ Simpan Botol ke Beranda</button>
+        </form>
+
+        <div class="modal-existing" id="modal-existing-wrap">
+          <div class="bottles-head" style="margin-top: 14px;">
+            <span class="section-eyebrow">Daftar Botol Kamu</span>
+            <button type="button" class="link-btn" id="btn-reset-bottles">Reset Default</button>
+          </div>
+          <ul class="manage-bottle-list" id="manage-bottle-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast feedback (positioned cleanly near top-bottom above nav without covering stepper) -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
