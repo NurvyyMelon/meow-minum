@@ -1,0 +1,16 @@
+{
+  "appId": "com.nurvyymelon.meowminum",
+  "appName": "MeowMinum",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fdf8f0",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_meow",
+      "iconColor": "#0E9AD0",
+      "sound": "meow.wav"
+    }
+  }
+}
