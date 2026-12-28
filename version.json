@@ -1,0 +1,6 @@
+{
+  "version": "3.1.0",
+  "versionCode": 21,
+  "apkUrl": "https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk",
+  "notes": "v3.1.0: Pemilih target liter harian + rekomendasi sehat minimal 2,0 L/hari langsung di Beranda, batas rapi 100% sesuai target pilihan, & pop-up interaktif 'Mau tambah target lagi?' saat penuh!"
+}
