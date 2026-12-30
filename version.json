@@ -1,0 +1,6 @@
+{
+  "version": "7.1.0",
+  "versionCode": 61,
+  "apkUrl": "https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk",
+  "notes": "UPDATE v7.1.0: Interaksi Kamar Kucing hidup (lempar benang wol kucingnya lari ngejar bola, laser pointer dikejar kanan-kiri, jalan ke bantal tidur & manjat pohon kucing!), tap per-kucing sekarang independen (tekan 1 kucing hanya kucing itu yang gerak), & hapus menu Jelajah Dunia biar makin rapi!"
+}
