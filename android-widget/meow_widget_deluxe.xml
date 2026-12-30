@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/deluxe_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- BIG 82dp Native Animated 4-Frame Pixel Cat! -->
+        <ViewFlipper
+            android:id="@+id/deluxe_cat_flipper"
+            android:layout_width="82dp"
+            android:layout_height="82dp"
+            android:autoStart="true"
+            android:flipInterval="620">
+
+            <ImageView
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/cat_widget_f1"
+                android:scaleType="fitCenter"
+                android:contentDescription="MeowMinum Deluxe Cat" />
+
+            <ImageView
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/cat_widget_f2"
+                android:scaleType="fitCenter"
+                android:contentDescription="MeowMinum Deluxe Cat Blink" />
+
+            <ImageView
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/cat_widget_f3"
+                android:scaleType="fitCenter"
+                android:contentDescription="MeowMinum Deluxe Cat Wave" />
+
+            <ImageView
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/cat_widget_f4"
+                android:scaleType="fitCenter"
+                android:contentDescription="MeowMinum Deluxe Cat Purr" />
+        </ViewFlipper>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="12dp">
+
+            <TextView
+                android:id="@+id/deluxe_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mochi  •  Streak 0 hr"
+                android:textColor="#19242E"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/deluxe_progress_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 2.000 ml (0%)"
+                android:textColor="#0369A1"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp"
+                android:maxLines="1" />
+
+            <ProgressBar
+                android:id="@+id/deluxe_progress_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="6dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#0EA5E9"
+                android:progressBackgroundTint="#DCEFF8" />
+
+            <ViewFlipper
+                android:id="@+id/deluxe_tip_flipper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:autoStart="true"
+                android:flipInterval="3500">
+
+                <TextView
+                    android:id="@+id/deluxe_tip_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Meong! Jangan lupa minum air cuy!"
+                    android:textColor="#5B6E7D"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/deluxe_tip_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tap +250 ml atau +500 ml di bawah!"
+                    android:textColor="#5B6E7D"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </ViewFlipper>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Dual Instant Action Buttons (+250 ml & +500 ml) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/deluxe_btn_250"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="+250 ml (Gelas)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/widget_btn_bg" />
+
+        <Button
+            android:id="@+id/deluxe_btn_500"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="+500 ml (Botol)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/widget_btn_500_bg" />
+    </LinearLayout>
+
+</LinearLayout>

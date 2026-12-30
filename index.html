@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="aqua">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#bde9fc" id="meta-theme-color">
+  <meta name="description" content="MeowMinum v6 Studio Edition — Pengingat minum air dengan kucing pixel lucu, 8 latar ilustrasi HD Studio Ghibli, 7 musik Lo-Fi & suara alam offline, Kamar Kucing interaktif, Pomodoro, Gacha & Widget Android.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeowMinum">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>MeowMinum — Kucing Pengingat Minum</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean, Airy Floating Glass Topbar (Max 3 Comfortable Buttons) -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="brand-avatar">
+          <img class="brand-icon" src="./icons/icon-192.png" alt="MeowMinum" width="38" height="38">
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">MeowMinum</h1>
+          <p class="brand-date" id="today-date">Hari ini</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn icon-btn-install" id="btn-install" hidden title="Pasang ke Home Screen">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2"/></svg>
+          <span class="btn-label-sm">Pasang</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-audio-studio" title="Studio Musik Lo-Fi & Suara Alam" aria-label="Studio Musik dan Suara">
+          <span class="theme-orb" id="ambient-quick-icon" aria-hidden="true">🎵</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme-quick" title="Galeri 8 Tema Ilustrasi HD" aria-label="Pilih tema tampilan HD">
+          <span class="theme-orb" id="theme-quick-icon" aria-hidden="true">💧</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-notif-quick" title="Status notifikasi" aria-label="Status notifikasi">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- ================================================================ -->
+      <!-- TAB 1: BERANDA (Calm, Spacious, Zero-Clutter Hydration Home!)     -->
+      <!-- ================================================================ -->
+      <section class="tab-panel is-active home-panel" id="tab-home" data-tab-panel="home" aria-label="Beranda">
+        <!-- FULL-BLEED HD PAINTED SANCTUARY HERO -->
+        <div class="hero-sanctuary" id="cat-card">
+          <div class="sanctuary-scene" id="cat-stage" data-sky="day">
+            <img class="scene-hd-bg" id="scene-hd-bg" src="./assets/themes/aqua.jpg" alt="" aria-hidden="true">
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="weather-layer" id="weather-layer" data-weather="off" aria-hidden="true"></div>
+            <div class="decor-layer" id="decor-layer" aria-hidden="true"></div>
+
+            <!-- Only 2 Clean Floating Glass Status Chips -->
+            <div class="sanctuary-chips">
+              <div class="mood-badge" id="mood-badge">
+                <span class="mood-dot" id="mood-dot"></span>
+                <span id="mood-text">Siap Ngingetin</span>
+              </div>
+              <div class="next-pill" id="next-reminder-pill">
+                <svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="next-reminder-text">Memuat...</span>
+              </div>
+            </div>
+
+            <!-- Clean Floating Speech Bubble -->
+            <div class="speech-bubble" id="cat-speech" aria-live="polite">
+              Meong! Ayo jaga hidrasi hari ini cuy! 💧
+            </div>
+
+            <!-- Interactive Pixel Cat Pedestal (Single, Dual, or Trio Cat Family!) -->
+            <div class="cat-canvas-pedestal" id="cat-pedestal">
+              <canvas id="cat-canvas-2" width="216" height="216" role="button" tabindex="0" aria-label="Elus kucing kedua" hidden></canvas>
+              <canvas id="cat-canvas" width="288" height="288" role="button" tabindex="0" aria-label="Elus kucing pixel"></canvas>
+              <canvas id="cat-canvas-3" width="192" height="192" role="button" tabindex="0" aria-label="Elus kucing ketiga" hidden></canvas>
+            </div>
+
+            <!-- Single Sleek Glass Status Ribbon (Zero Clutter!) -->
+            <div class="sanctuary-ribbon">
+              <div class="ribbon-left">
+                <strong id="cat-name-display">Mochi</strong>
+                <span class="lvl-tag" id="cat-lvl-pill">Lv.1</span>
+                <span class="mood-pct-tag" id="cat-energy-pill">❤️ 80%</span>
+              </div>
+              <button type="button" class="ribbon-coin-btn" id="btn-home-goto-room" title="Masuk ke Kamar Kucing">
+                <span>🪙 <strong id="coin-balance-home">30</strong></span>
+                <span class="ribbon-arrow">Kamar ›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLEAN CURVED APP SHEET -->
+        <div class="home-sheet">
+          <!-- One-Tap PWA Install Card (Web only) -->
+          <div class="install-hero" id="install-hero" hidden>
+            <div class="install-hero-row">
+              <img class="install-hero-icon" src="./icons/icon-192.png" alt="" width="46" height="46">
+              <div class="install-hero-copy">
+                <strong>Pasang MeowMinum ke HP</strong>
+                <p id="install-hero-desc">Pasang di Home Screen biar kayak aplikasi beneran &amp; bisa offline!</p>
+              </div>
+              <button type="button" class="icon-close" id="btn-dismiss-install" aria-label="Tutup">✕</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="btn-install-hero">Pasang Aplikasi Sekarang</button>
+          </div>
+
+          <!-- In-App Auto-Update Banner -->
+          <div class="update-banner" id="update-banner" hidden role="status">
+            <div class="update-banner-top">
+              <span class="update-pill">✨ Update Baru <span id="update-ver-label">v6.0.0</span></span>
+              <button type="button" class="icon-close" id="btn-dismiss-update" aria-label="Nanti saja">✕</button>
+            </div>
+            <p class="update-notes" id="update-notes">Versi baru MeowMinum sudah siap diunduh!</p>
+            <div class="update-actions">
+              <a class="btn btn-primary btn-sm" id="btn-update-download" href="https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk" target="_blank" rel="noopener noreferrer">
+                ⬇️ Update Sekarang
+              </a>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-update-later">Nanti</button>
+            </div>
+          </div>
+
+          <!-- Active Due Reminder Banner -->
+          <div class="due-banner" id="due-banner" hidden role="alert">
+            <div class="due-banner-top">
+              <span class="due-pill">⏰ Waktunya Minum!</span>
+              <span class="due-time" id="due-time-label">10:00</span>
+            </div>
+            <p class="due-msg" id="due-msg">Mochi ngingetin: yuk minum air sekarang cuy!</p>
+            <div class="due-actions">
+              <button type="button" class="btn btn-primary" id="btn-due-drink">
+                💧 Sudah Minum (+<span id="due-ml-label">250</span> ml)
+              </button>
+              <button type="button" class="btn btn-soft" id="btn-due-snooze">Tunda 10 mnt</button>
+            </div>
+          </div>
+
+          <!-- CARD 1: FOCUSED HYDRATION PROGRESS + ONE-TAP HERO CTA -->
+          <article class="card tracker-card">
+            <div class="tracker-banner-head">
+              <div>
+                <span class="section-eyebrow">Hidrasi Hari Ini</span>
+                <h2 class="card-title display-title" id="milestone-title">Ayo Mulai Segelas!</h2>
+              </div>
+              <div class="tracker-badges">
+                <span class="streak-chip" id="streak-chip">🔥 0 hr</span>
+                <button type="button" class="edit-target-pill" id="btn-quick-target" title="Pilih target liter harian">
+                  🎯 <span id="target-short-pill">2,0 L</span>
+                </button>
+                <button type="button" class="edit-target-pill" id="btn-open-share" title="Bagikan kartu progres" aria-label="Bagikan kartu progres">
+                  <svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Daily Target Chooser (Shows once daily or when 🎯 pill tapped) -->
+            <div class="target-chooser-box" id="target-chooser-box" hidden>
+              <div class="chooser-head">
+                <span class="chooser-title">🎯 Pilih Target Minum Hari Ini</span>
+                <button type="button" class="link-btn" id="btn-toggle-chooser-done" hidden>Selesai</button>
+              </div>
+              <p class="chooser-rec">
+                💡 <strong>Rekomendasi sehat:</strong> minimal <strong>2,0 liter (8 gelas)</strong>/hari untuk dewasa (2,5–3,0 L jika banyak aktivitas).
+              </p>
+              <div class="chooser-grid" id="home-target-grid">
+                <button type="button" class="chooser-opt" data-pick-target="1500"><strong>1,5 L</strong><span>Ringan</span></button>
+                <button type="button" class="chooser-opt is-rec" data-pick-target="2000"><em class="rec-tag">Min. Sehat</em><strong>2,0 L</strong><span>8 gelas</span></button>
+                <button type="button" class="chooser-opt" data-pick-target="2500"><strong>2,5 L</strong><span>Aktif</span></button>
+                <button type="button" class="chooser-opt" data-pick-target="3000"><strong>3,0 L</strong><span>Olahraga</span></button>
+              </div>
+            </div>
+
+            <div class="tracker-hero-box">
+              <!-- Animated Liquid Water Orb -->
+              <div class="liquid-orb" id="ring-wrap" style="--pct: 0">
+                <div class="liquid-level" id="liquid-level" style="--fill-pct: 0%">
+                  <div class="liquid-wave liquid-wave-a"></div>
+                  <div class="liquid-wave liquid-wave-b"></div>
+                </div>
+                <div class="liquid-orb-content">
+                  <span class="ring-pct display-num" id="pct-badge">0%</span>
+                  <span class="ring-sub" id="cups-display">0/8 gls</span>
+                </div>
+              </div>
+
+              <!-- Crisp Legible Stats -->
+              <div class="tracker-stats">
+                <p class="tracker-big-num">
+                  <strong class="display-num" id="consumed-ml">0</strong>
+                  <span class="unit-muted">/ <span id="target-ml-display">2.000</span> ml</span>
+                </p>
+                <div class="water-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="water-meter">
+                  <div class="water-fill" id="water-fill" style="width: 0%">
+                    <span class="water-wave"></span>
+                  </div>
+                </div>
+                <div class="droplet-row" id="droplet-row" aria-hidden="true"></div>
+                <p class="tracker-remaining" id="remaining-text">Sisa 2.000 ml lagi hari ini</p>
+              </div>
+            </div>
+
+            <!-- Big Tactile One-Tap Primary CTA -->
+            <button type="button" class="hero-drink-cta" id="btn-hero-quick-drink">
+              <span class="hero-cta-icon">💧</span>
+              <span class="hero-cta-text">
+                <strong>Catat Minum +<span id="hero-cta-ml">250</span> ml</strong>
+                <em id="hero-cta-sub">Air Putih • Gelas Standar</em>
+              </span>
+              <span class="hero-cta-plus">+</span>
+            </button>
+
+            <!-- Polite Goal Cap Prompt when 100% Full -->
+            <div class="goal-cap-bar" id="goal-cap-bar" hidden>
+              <div class="goal-cap-text">
+                <strong>🎉 Target hari ini penuh (100%)!</strong>
+                <span>Mau tambah target minum lagi?</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-open-raise-target">+ Tambah Target</button>
+            </div>
+          </article>
+
+          <!-- CARD 2: COMFORTABLE VESSEL & DRINK PICKER -->
+          <article class="card drink-log-card">
+            <div class="bottles-head">
+              <div>
+                <span class="section-eyebrow">Wadah &amp; Minuman</span>
+                <h2 class="card-title display-title">Pilih Botol Minum</h2>
+              </div>
+              <button type="button" class="pill-action-btn" id="btn-manage-bottles">
+                <svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Atur Botol
+              </button>
+            </div>
+
+            <div class="drink-type-row" id="drink-type-row" role="group" aria-label="Pilih jenis minuman"></div>
+            <div class="bottle-grid" id="bottle-grid"></div>
+
+            <!-- Clean Single-Line Custom Stepper -->
+            <div class="custom-stepper-box">
+              <div class="stepper-copy">
+                <span class="stepper-label">Takaran Bebas</span>
+                <span class="stepper-hint">Atur 50 ml – 3 L</span>
+              </div>
+              <div class="stepper-controls">
+                <button type="button" class="step-circle" id="btn-step-minus" aria-label="Kurangi 50 ml">−</button>
+                <button type="button" class="step-add-btn" id="btn-step-add">+<span id="stepper-ml-val">250</span> ml</button>
+                <button type="button" class="step-circle" id="btn-step-plus" aria-label="Tambah 50 ml">+</button>
+              </div>
+            </div>
+
+            <div class="tracker-footer">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-undo" disabled>
+                <svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>
+                Batalkan Terakhir
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-test-quick">🐾 Panggil Kucing</button>
+            </div>
+          </article>
+
+          <!-- CARD 3: TODAY'S CLEAN TIMELINE -->
+          <article class="card history-card">
+            <div class="card-head-row">
+              <div>
+                <span class="section-eyebrow">Riwayat Hari Ini</span>
+                <h2 class="card-title display-title">Catatan Minum</h2>
+              </div>
+              <span class="count-pill" id="history-count">0 kali</span>
+            </div>
+            <ul class="history-list" id="history-list"></ul>
+            <p class="empty-hint" id="history-empty">Belum ada catatan minum hari ini. Yuk mulai segelas dulu!</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 2: KAMAR KUCING (Interactive HD Room, Shop, Gacha, Play, Focus)-->
+      <!-- ================================================================ -->
+      <section class="tab-panel sub-panel" id="tab-room" data-tab-panel="room" aria-label="Kamar Kucing">
+        <div class="page-intro room-head-row">
+          <div>
+            <span class="section-eyebrow">Rumah Nyaman Kucing</span>
+            <h2 class="page-heading display-title">Kamar <span id="room-cat-title">Mochi</span></h2>
+          </div>
+          <span class="shop-coin-badge">🪙 <strong id="coin-balance-room">30</strong></span>
+        </div>
+
+        <!-- Interactive Studio Ghibli Painted Cat Bedroom -->
+        <article class="room-stage-card" id="room-stage-card">
+          <img class="room-hd-bg" src="./assets/room/cat-room.jpg" alt="Kamar Kucing">
+          <div class="room-furniture-layer" id="room-furniture-layer" aria-hidden="true"></div>
+          <div class="room-hud-top">
+            <div class="xp-mini-wrap room-xp-bar" aria-label="Progres level kucing">
+              <div class="xp-mini-track"><div class="xp-mini-fill" id="xp-mini-fill" style="width: 0%"></div></div>
+              <span class="xp-mini-label" id="xp-mini-label">Lv.1 • 0/80 XP</span>
+            </div>
+          </div>
+
+          <div class="room-speech" id="room-speech">Tap karpet buat lempar bola, atau seret jari jadi laser pointer! 🔴🧶</div>
+
+          <div class="room-cats-spot" id="room-cats-spot">
+            <div class="room-fx-layer" id="room-fx-layer" aria-hidden="true"></div>
+            <div class="room-cat-actor" id="room-actor-2">
+              <canvas id="room-cat-canvas-2" width="192" height="192" role="button" tabindex="0" aria-label="Elus kucing kedua di kamar" hidden></canvas>
+            </div>
+            <div class="room-cat-actor is-main" id="room-actor-1">
+              <canvas id="room-cat-canvas" width="240" height="240" role="button" tabindex="0" aria-label="Elus kucing di kamar"></canvas>
+            </div>
+            <div class="room-cat-actor" id="room-actor-3">
+              <canvas id="room-cat-canvas-3" width="176" height="176" role="button" tabindex="0" aria-label="Elus kucing ketiga di kamar" hidden></canvas>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Room Toy Buttons -->
+          <div class="room-toys-bar" id="room-toys-bar" role="group" aria-label="Mainan kamar kucing"></div>
+        </article>
+
+        <!-- 2x2 Large Illustrated Feature Cards (With REAL Studio Ghibli Art!) -->
+        <div class="studio-feature-grid">
+          <button type="button" class="studio-card" id="btn-open-shop">
+            <img class="studio-card-art" src="./assets/art/gacha-chest.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Toko &amp; Gacha</strong>
+              <span id="room-shop-sub">21 item &amp; Kotak Legendaris</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" id="btn-open-snack">
+            <img class="studio-card-art" src="./assets/art/card-snack.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Rawat &amp; Snack</strong>
+              <span id="room-snack-sub">Mood 80% • Kasih Ikan</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" id="btn-open-game">
+            <img class="studio-card-art" src="./assets/art/card-arcade.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Arcade 4 Game</strong>
+              <span>Tangkap, Memory, Runner &amp; Flappy</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" id="btn-open-pomodoro">
+            <img class="studio-card-art" src="./assets/art/card-focus.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Pomodoro &amp; Lo-Fi</strong>
+              <span id="pomo-chip-sub">25:00 • 7 Musik Offline</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" id="btn-open-garden">
+            <img class="studio-card-art" src="./assets/themes/ghibli.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Kebun Kucing 🌱</strong>
+              <span id="garden-card-sub">0 tetes siram • 5 tanaman</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" id="btn-open-booth">
+            <img class="studio-card-art" src="./assets/art/welcome-hero.jpg" alt="">
+            <div class="studio-card-body">
+              <strong>Photo Booth 📸</strong>
+              <span>Foto HD &amp; Stiker WA/IG</span>
+            </div>
+          </button>
+        </div>
+
+        <button type="button" class="quest-banner-btn" id="btn-open-idcard">
+          <div class="qb-left">
+            <span class="qb-icon">🪪</span>
+            <div>
+              <strong>Kartu KTP Kucing Resmi</strong>
+              <span id="idcard-rank-sub">🌱 Kucing Pemula Segar • Siap di-share!</span>
+            </div>
+          </div>
+          <span class="qb-cta">Lihat ›</span>
+        </button>
+
+        <button type="button" class="quest-banner-btn" id="btn-open-quests">
+          <div class="qb-left">
+            <span class="qb-icon">🎁</span>
+            <div>
+              <strong>Misi Harian &amp; Absen 7 Hari</strong>
+              <span>Panen ratusan Koin Air &amp; XP setiap hari!</span>
+            </div>
+          </div>
+          <span class="qb-cta">Buka ›</span>
+          <span class="quest-dot" id="quest-dot" hidden></span>
+        </button>
+
+        <!-- Dual-Cat Sanctuary Adoption & Quick Coat Bar -->
+        <article class="card" id="second-cat-card">
+          <div class="card-head-row" style="margin-bottom: 6px;">
+            <div>
+              <span class="section-eyebrow">Dual-Cat Sanctuary</span>
+              <h3 class="card-title">Teman Kucing ke-2 🐾</h3>
+            </div>
+            <span class="status-chip" id="cat2-status-chip">120 🪙</span>
+          </div>
+          <div id="second-cat-locked">
+            <p class="card-sub">Adopsi kucing ke-2 biar tinggal &amp; main bareng di Beranda dan Kamar!</p>
+            <button type="button" class="btn btn-primary btn-full" id="btn-adopt-cat2" style="margin-top: 12px;">
+              🐾 Adopsi Kucing ke-2 (120 🪙)
+            </button>
+          </div>
+          <div id="second-cat-config" hidden>
+            <label class="field" style="margin-top: 8px;">
+              <span class="field-label">Nama Kucing ke-2</span>
+              <input type="text" id="input-cat2-name" maxlength="16" placeholder="Neko">
+            </label>
+            <div class="field" style="margin-top: 10px;">
+              <span class="field-label">Warna Bulu Kucing ke-2</span>
+              <div class="coat-grid" id="coat2-grid" role="group" aria-label="Pilih warna kucing kedua"></div>
+            </div>
+
+            <!-- v7 Trio Cat Family (3rd Cat Adoption!) -->
+            <div class="calc-box" id="third-cat-wrap">
+              <div class="card-head-row" style="margin-bottom: 6px;">
+                <div>
+                  <span class="section-eyebrow">Cat Family Trio</span>
+                  <h3 class="card-title">Kucing ke-3 🐾</h3>
+                </div>
+                <span class="status-chip" id="cat3-status-chip">200 🪙</span>
+              </div>
+              <div id="third-cat-locked">
+                <p class="card-sub">Lengkapi keluarga kucingmu jadi 3 ekor di Beranda, Kamar &amp; Photo Booth!</p>
+                <button type="button" class="btn btn-primary btn-full btn-sm" id="btn-adopt-cat3" style="margin-top: 10px;">
+                  🐾 Adopsi Kucing ke-3 (200 🪙)
+                </button>
+              </div>
+              <div id="third-cat-config" hidden>
+                <label class="field" style="margin-top: 6px;">
+                  <span class="field-label">Nama Kucing ke-3</span>
+                  <input type="text" id="input-cat3-name" maxlength="16" placeholder="Yuki">
+                </label>
+                <div class="field" style="margin-top: 8px;">
+                  <span class="field-label">Warna Bulu Kucing ke-3</span>
+                  <div class="coat-grid" id="coat3-grid" role="group" aria-label="Pilih warna kucing ketiga"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 3: JADWAL (Smart Reminders & Lifestyle Hydration Modes)       -->
+      <!-- ================================================================ -->
+      <section class="tab-panel sub-panel" id="tab-schedule" data-tab-panel="schedule" aria-label="Jadwal Minum">
+        <div class="page-intro">
+          <span class="section-eyebrow">Pengingat Otomatis</span>
+          <h2 class="page-heading display-title">Jadwal Minum Kamu</h2>
+        </div>
+
+        <!-- Lifestyle Quick Schedule Modes -->
+        <article class="card">
+          <span class="section-eyebrow">Mode Hidrasi Pintar</span>
+          <h3 class="card-title">Pilih Mode Jadwal Cepat</h3>
+          <p class="card-sub">Sekali tap langsung atur semua jam pengingat &amp; alarm HP!</p>
+          <div class="lifestyle-grid" id="lifestyle-mode-grid" role="group" aria-label="Pilih mode jadwal cepat">
+            <button type="button" class="lifestyle-btn" data-quick-mode="normal">
+              <span class="ls-em">☀️</span><strong>Normal</strong><span>6 jadwal harian</span>
+            </button>
+            <button type="button" class="lifestyle-btn" data-quick-mode="ramadan">
+              <span class="ls-em">🌙</span><strong>Puasa 2-4-2</strong><span>Sahur &amp; Buka</span>
+            </button>
+            <button type="button" class="lifestyle-btn" data-quick-mode="sport">
+              <span class="ls-em">🏃</span><strong>Olahraga</strong><span>+500ml &amp; 9 jam</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- v8 Mode Jangan Ganggu (Jam Tidur Otomatis) -->
+        <article class="card">
+          <div class="setting-row" style="padding:0;border:none;">
+            <div>
+              <span class="section-eyebrow">Jam Tidur Nyenyak</span>
+              <h3 class="card-title">Mode Jangan Ganggu 🌙</h3>
+              <p class="setting-desc">Otomatis bisukan alarm saat jam tidur kamu.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="toggle-dnd"><span class="slider"></span></label>
+          </div>
+          <div class="form-row-2" id="dnd-time-row" style="margin-top:12px;" hidden>
+            <label class="field"><span class="field-label">Mulai Tidur</span><input type="time" id="input-dnd-start" value="22:00"></label>
+            <label class="field"><span class="field-label">Bangun Tidur</span><input type="time" id="input-dnd-end" value="06:00"></label>
+          </div>
+        </article>
+
+        <!-- Timeline Schedule List First (Easy to Scan!) -->
+        <article class="card">
+          <div class="card-head-row">
+            <div>
+              <span class="section-eyebrow">Timeline Harian</span>
+              <h3 class="card-title">Daftar Jadwal</h3>
+              <p class="card-sub" id="sched-summary">0 jadwal aktif</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-simulate-reminder">🔔 Tes Alarm</button>
+          </div>
+          <ul class="schedule-list" id="schedule-list"></ul>
+          <p class="empty-hint" id="schedule-empty" hidden>Belum ada jadwal. Tambahkan jam minum di bawah ya!</p>
+          <div class="card-foot-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-schedules">Kembalikan Default</button>
+          </div>
+        </article>
+
+        <!-- Add Manual or Interval Schedule -->
+        <article class="card">
+          <div class="sched-mode-tabs" id="sched-mode-tabs" role="tablist">
+            <button type="button" class="sched-mode-btn is-active" data-sched-mode="manual">⏰ Tambah Jam</button>
+            <button type="button" class="sched-mode-btn" data-sched-mode="interval">⚡ Interval Otomatis</button>
+          </div>
+
+          <div id="sched-manual-pane">
+            <form class="schedule-form" id="schedule-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <span class="field-label">Jam Pengingat</span>
+                  <button type="button" class="time-trigger-btn" id="btn-open-time-picker" aria-label="Pilih jam pengingat">
+                    <svg class="mini-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span class="time-trigger-val display-num" id="sched-time-display">09:00</span>
+                    <span class="time-trigger-caret" aria-hidden="true">▾</span>
+                  </button>
+                  <input type="hidden" id="input-sched-time" value="09:00">
+                </div>
+                <label class="field">
+                  <span class="field-label">Takaran (ml)</span>
+                  <input type="number" id="input-sched-ml" min="50" max="2000" step="50" value="250" required>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">Label (opsional)</span>
+                <input type="text" id="input-sched-label" maxlength="36" placeholder="Misal: Bangun tidur, Habis makan siang">
+              </label>
+              <button type="submit" class="btn btn-primary btn-full">+ Simpan Jadwal Pengingat</button>
+            </form>
+          </div>
+
+          <div id="sched-interval-pane" hidden>
+            <div class="schedule-form">
+              <div class="form-row-2">
+                <label class="field"><span class="field-label">Jam Bangun</span><input type="time" id="input-wake-time" value="07:00"></label>
+                <label class="field"><span class="field-label">Jam Tidur</span><input type="time" id="input-sleep-time" value="21:00"></label>
+              </div>
+              <div class="form-row-2">
+                <label class="field">
+                  <span class="field-label">Interval</span>
+                  <select id="input-interval-min" class="select-input">
+                    <option value="60">Tiap 1 jam</option>
+                    <option value="90">Tiap 1,5 jam</option>
+                    <option value="120" selected>Tiap 2 jam</option>
+                    <option value="150">Tiap 2,5 jam</option>
+                    <option value="180">Tiap 3 jam</option>
+                  </select>
+                </label>
+                <label class="field"><span class="field-label">Takaran (ml)</span><input type="number" id="input-interval-ml" min="100" max="1000" step="50" value="250"></label>
+              </div>
+              <p class="chooser-rec" id="interval-preview-text" style="margin:0;">Akan membuat 8 pengingat otomatis.</p>
+              <button type="button" class="btn btn-primary btn-full" id="btn-apply-interval">⚡ Terapkan Jadwal Interval</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 4: PROFIL (Clean Segmented Switch: Statistik | Pengaturan)    -->
+      <!-- ================================================================ -->
+      <section class="tab-panel sub-panel" id="tab-profile" data-tab-panel="profile" aria-label="Profil, Statistik dan Pengaturan">
+        <div class="page-intro stats-intro-row">
+          <div>
+            <span class="section-eyebrow">Rekor &amp; Personalisasi</span>
+            <h2 class="page-heading display-title">Profil Kamu</h2>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-stats-share">📤 Share Kartu</button>
+        </div>
+
+        <!-- Clean Segmented Control (Eliminates Endless Scrolling!) -->
+        <div class="sched-mode-tabs profile-segment" id="profile-sub-tabs" role="tablist">
+          <button type="button" class="sched-mode-btn is-active" data-profile-pane="stats">📊 Statistik &amp; Diary</button>
+          <button type="button" class="sched-mode-btn" data-profile-pane="settings">⚙️ Kucing &amp; Tema</button>
+        </div>
+
+        <!-- SUB-PANE A: STATISTIK, SMART COACH, CHALLENGES, DIARY & BADGES -->
+        <div class="profile-sub-pane" id="profile-pane-stats">
+          <!-- v7 Smart Hydration Coach Card -->
+          <article class="card coach-card">
+            <div class="coach-head">
+              <div class="coach-grade display-num" id="coach-grade-badge">A</div>
+              <div class="coach-copy">
+                <span class="section-eyebrow">Smart Hydration Coach</span>
+                <h3 class="card-title" id="coach-peak-lbl">Jam paling aktif: Pagi</h3>
+                <p class="card-sub" id="coach-tip-text">Analisis mingguan hidrasimu muncul otomatis di sini!</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><span class="kpi-label">Rata-rata 7 Hr</span><strong class="kpi-val display-num" id="kpi-avg">0 ml</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Total 7 Hari</span><strong class="kpi-val display-num" id="kpi-total">0 L</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Rekor Streak</span><strong class="kpi-val display-num" id="kpi-best-streak">🔥 0 hr</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Hari Tembus</span><strong class="kpi-val display-num" id="kpi-goal-days">0 hr</strong></div>
+          </div>
+
+          <article class="card">
+            <div class="card-head-row" style="margin-bottom: 6px;">
+              <div><span class="section-eyebrow">7 Hari Terakhir</span><h3 class="card-title">Grafik Mingguan</h3></div>
+              <span class="count-pill" id="chart-selected-label">Hari ini</span>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-target-line" aria-hidden="true"><span>Target</span></div>
+              <div class="bar-chart" id="week-bar-chart" role="group" aria-label="Grafik 7 hari terakhir"></div>
+            </div>
+          </article>
+
+          <!-- NEW v6: 3 / 7 / 14 / 30-Day Hydration Challenges -->
+          <article class="card">
+            <span class="section-eyebrow">Tantangan Hidrasi</span>
+            <h3 class="card-title">Misi 7 &amp; 30 Hari 🏆</h3>
+            <p class="card-sub">Kumpulkan hari tembus 100% buat klaim hadiah koin jumbo!</p>
+            <div class="challenges-list" id="challenges-list"></div>
+          </article>
+
+          <!-- Monthly Streak Calendar -->
+          <article class="card">
+            <div class="cal-head">
+              <div><span class="section-eyebrow">Kalender Hidrasi</span><h3 class="card-title" id="cal-month-title">Desember 2026</h3></div>
+              <div class="cal-nav">
+                <button type="button" class="icon-close" id="btn-cal-prev" aria-label="Bulan sebelumnya">‹</button>
+                <button type="button" class="icon-close" id="btn-cal-next" aria-label="Bulan berikutnya">›</button>
+              </div>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-legend">
+              <span><i class="leg-dot l0"></i>Kosong</span>
+              <span><i class="leg-dot l1"></i>&lt;50%</span>
+              <span><i class="leg-dot l2"></i>50–99%</span>
+              <span><i class="leg-dot l3"></i>100% ★</span>
+            </div>
+          </article>
+
+          <!-- Cat Diary + Optional Drink Photo Memory (NEW v6!) -->
+          <article class="card">
+            <span class="section-eyebrow">Jurnal Mood &amp; Foto Minuman</span>
+            <h3 class="card-title">Cat Diary Hari Ini 📔</h3>
+            <p class="card-sub">Simpan mood, catatan singkat, atau foto gelas/botol minummu hari ini!</p>
+            <div class="diary-mood-row" id="diary-mood-row" role="group" aria-label="Pilih mood hari ini"></div>
+            <div class="diary-input-row">
+              <input type="text" id="input-diary-note" maxlength="60" placeholder="Tulis 1 kalimat hari ini... (opsional)">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-diary-photo" title="Tambah foto minuman">📷</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-diary">Simpan</button>
+              <input type="file" id="input-diary-photo" accept="image/*" hidden>
+            </div>
+            <div class="diary-photo-preview" id="diary-photo-preview" hidden>
+              <img id="diary-photo-img" alt="Pratinjau foto Cat Diary">
+              <button type="button" class="icon-close" id="btn-clear-diary-photo" aria-label="Hapus foto">✕</button>
+            </div>
+            <ul class="diary-list" id="diary-recent-list"></ul>
+          </article>
+
+          <!-- Lifetime Profile -->
+          <article class="card">
+            <span class="section-eyebrow">Rekam Jejak Permanen</span>
+            <h3 class="card-title">Profil Seumur Hidup</h3>
+            <div class="lifetime-grid">
+              <div class="life-tile"><span>💧</span><strong class="display-num" id="life-liters">0,0 L</strong><em>Total Air Diminum</em></div>
+              <div class="life-tile"><span>🥤</span><strong class="display-num" id="life-drinks">0x</strong><em>Total Catatan</em></div>
+              <div class="life-tile"><span>🍅</span><strong class="display-num" id="life-pomo">0x</strong><em>Sesi Fokus</em></div>
+              <div class="life-tile"><span>👑</span><strong class="display-num" id="life-items">0</strong><em>Koleksi Item</em></div>
+            </div>
+          </article>
+
+          <!-- 12 Achievement Badges -->
+          <article class="card">
+            <div class="card-head-row" style="margin-bottom: 10px;">
+              <div><span class="section-eyebrow">Pencapaian (+Koin Air)</span><h3 class="card-title">Lencana &amp; Prestasi</h3></div>
+              <span class="count-pill" id="badges-count-pill">0 / 12</span>
+            </div>
+            <div class="badges-grid" id="badges-grid"></div>
+          </article>
+        </div>
+
+        <!-- SUB-PANE B: KUCING, TEMA HD, TARGET, NOTIFIKASI & SISTEM -->
+        <div class="profile-sub-pane" id="profile-pane-settings" hidden>
+          <!-- 8 HD Illustrated Themes Gallery -->
+          <article class="card">
+            <span class="section-eyebrow">8 Ilustrasi Lukisan HD</span>
+            <h3 class="card-title">Pilih Tema Favoritmu</h3>
+            <p class="card-sub">Setiap tema hadir dengan latar lukisan Studio Ghibli HD &amp; palet warna khusus.</p>
+            <div class="theme-grid" id="theme-grid" role="group" aria-label="Pilih tema aplikasi"></div>
+          </article>
+
+          <!-- Cat Companion Settings -->
+          <article class="card">
+            <div class="card-head-row" style="margin-bottom: 6px;">
+              <div><span class="section-eyebrow">Teman Minum</span><h3 class="card-title">Kucing Utama Kamu</h3></div>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-cat-open-shop">🛍️ Toko (<span id="coin-balance-cat">30</span> 🪙)</button>
+            </div>
+            <label class="field" style="margin-top: 12px;">
+              <span class="field-label">Nama Kucing</span>
+              <input type="text" id="input-cat-name" maxlength="18" placeholder="Mochi">
+            </label>
+            <div class="field" style="margin-top: 12px;">
+              <span class="field-label">Warna Bulu (7 Ras Pixel Cat)</span>
+              <div class="coat-grid" id="coat-grid" role="group" aria-label="Pilih warna kucing"></div>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <span class="field-label">Gaya Kepribadian Dialog</span>
+              <div class="persona-grid" id="personality-grid" role="group" aria-label="Pilih kepribadian dialog"></div>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <span class="field-label">Variasi Suara Meong (Tap untuk dengar)</span>
+              <div class="coat-grid" id="voice-grid" role="group" aria-label="Pilih suara meong"></div>
+            </div>
+          </article>
+
+          <!-- Target & Weight Calculator -->
+          <article class="card" id="target-settings-card">
+            <div class="card-head-row" style="margin-bottom: 6px;">
+              <div><span class="section-eyebrow">Sasaran Harian</span><h3 class="card-title">Target Hidrasi</h3></div>
+              <span class="target-live-badge display-num" id="target-live-badge">2.000 ml</span>
+            </div>
+            <div class="target-equiv-box"><span id="target-equiv-text">≈ 8 gelas (250 ml) • 2 liter per hari</span></div>
+            <input type="range" class="target-slider" id="input-target-range" min="1000" max="4500" step="100" value="2000">
+            <div class="preset-row" id="target-presets">
+              <button type="button" class="preset-btn" data-target="1500"><strong>1,5 L</strong><span>6 gls</span></button>
+              <button type="button" class="preset-btn" data-target="2000"><strong>2,0 L</strong><span>8 gls</span></button>
+              <button type="button" class="preset-btn" data-target="2500"><strong>2,5 L</strong><span>10 gls</span></button>
+              <button type="button" class="preset-btn" data-target="3000"><strong>3,0 L</strong><span>12 gls</span></button>
+            </div>
+            <label class="field" style="margin-top: 12px;">
+              <span class="field-label">Atau atur custom (ml)</span>
+              <div class="inline-input-row">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-target-minus">−100</button>
+                <input type="number" id="input-target-ml" min="500" max="6000" step="100" value="2000">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-target-plus">+100</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-target">Simpan</button>
+              </div>
+            </label>
+            <div class="calc-box">
+              <span class="section-eyebrow">Kalkulator Berat Badan</span>
+              <div class="form-row-2" style="margin-top: 8px;">
+                <label class="field"><span class="field-label">Berat Badan (kg)</span><input type="number" id="input-weight-kg" min="30" max="160" value="60"></label>
+                <label class="field">
+                  <span class="field-label">Aktivitas</span>
+                  <select id="input-activity" class="select-input">
+                    <option value="light">Ringan</option>
+                    <option value="moderate" selected>Sedang</option>
+                    <option value="high">Olahraga</option>
+                  </select>
+                </label>
+              </div>
+              <div class="calc-result-row">
+                <span id="calc-result-text">Rekomendasi: <strong>2.300 ml</strong>/hari</span>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-apply-calc">Terapkan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notifications & Audio -->
+          <article class="card">
+            <span class="section-eyebrow">Pengingat &amp; Audio Studio</span>
+            <h3 class="card-title">Notifikasi &amp; Suara</h3>
+            <div class="setting-row">
+              <div><strong>Efek Suara Meong &amp; Tuang Air</strong><p class="setting-desc">Putar efek suara studio saat catat minum &amp; alarm tiba.</p></div>
+              <label class="switch"><input type="checkbox" id="toggle-sound" checked><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><strong>Getar HP (Haptic Vibrate)</strong><p class="setting-desc">Getaran halus saat catat minum &amp; pengingat.</p></div>
+              <label class="switch"><input type="checkbox" id="toggle-vibrate" checked><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><strong>Mode Teks Nyaman (Font Besar)</strong><p class="setting-desc">Perbesar teks &amp; tombol supaya makin mudah dibaca di semua HP.</p></div>
+              <label class="switch"><input type="checkbox" id="toggle-large-text"><span class="slider"></span></label>
+            </div>
+            <div class="notif-box">
+              <div class="notif-box-row">
+                <div><strong>Status Notifikasi HP</strong><p class="setting-desc" id="notif-status-text">Memeriksa izin...</p></div>
+                <span class="status-chip" id="notif-status-chip">...</span>
+              </div>
+              <div class="native-diag" id="native-diag" hidden>
+                <div class="diag-row"><span>Alarm Tepat Waktu (Exact)</span><span class="status-chip" id="exact-alarm-chip">...</span></div>
+                <div class="diag-row"><span>Jadwal Terdaftar di HP</span><strong id="native-pending-count">0 alarm</strong></div>
+                <button type="button" class="btn btn-warn btn-sm btn-full" id="btn-exact-alarm" hidden>⚡ Izinkan Alarm Tepat Waktu</button>
+              </div>
+              <div class="notif-btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-enable-notif">🔔 Aktifkan Notifikasi</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif-now">🔔 Tes Sekarang</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-test-notif">🐾 Tes 5 dtk</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Android Home Screen Widget Guide -->
+          <article class="card" id="widget-guide-card">
+            <span class="section-eyebrow">2 Widget Beranimasi Android</span>
+            <h3 class="card-title">Widget Compact &amp; Deluxe (4×2) 📱</h3>
+            <ul class="guide-list">
+              <li>Tekan &amp; tahan area kosong di <strong>Layar Utama HP Android</strong> → pilih <strong>Widget</strong>.</li>
+              <li>Pilih <strong>MeowMinum (4×1)</strong> atau <strong>MeowMinum Deluxe (4×2 Besar)</strong> — kucing bergerak otomatis + tombol <strong>+250 ml</strong> &amp; <strong>+500 ml</strong> + warna ikut tema!</li>
+            </ul>
+          </article>
+
+          <!-- Backup & Restore -->
+          <article class="card">
+            <span class="section-eyebrow">Keamanan Data</span>
+            <h3 class="card-title">Backup &amp; Restore Data</h3>
+            <p class="card-sub">Simpan level kucing, aksesoris, jadwal, &amp; Cat Diary ke file JSON.</p>
+            <div class="notif-btn-row" style="margin-top: 12px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-export-backup">📤 Ekspor Backup</button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-import-backup">📥 Impor Backup</button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-replay-onboarding">✨ Panduan Awal</button>
+              <input type="file" id="input-import-file" accept=".json,application/json" hidden>
+            </div>
+          </article>
+
+          <!-- About & Auto-Update -->
+          <article class="card">
+            <div class="card-head-row" style="margin-bottom: 6px;">
+              <div>
+                <span class="section-eyebrow">Tentang &amp; Pembaruan</span>
+                <h3 class="card-title">MeowMinum Studio</h3>
+                <p class="card-sub" id="app-version-label">Versi terpasang: v8.0.0</p>
+              </div>
+              <span class="status-chip is-ok" id="update-status-chip">Terbaru</span>
+            </div>
+            <p class="setting-desc" id="update-status-desc" style="margin-bottom: 10px;">Aplikasi otomatis mengecek versi baru saat kamu online.</p>
+            <div class="notif-btn-row">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-check-update">🔄 Cek Update</button>
+              <a class="btn btn-primary btn-sm" id="btn-settings-update-dl" href="https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk" target="_blank" rel="noopener noreferrer" hidden>⬇️ Download Update</a>
+            </div>
+            <div class="about-links">
+              <a href="https://nurvyymelon.github.io/meow-minum/download.html" target="_blank" rel="noopener noreferrer">Halaman Download Resmi</a>
+              <span> • </span>
+              <a href="https://nurvyymelon.github.io/meow-minum/privacy.html" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Spacious Floating Pill Bottom Navigation Dock (4 Clean Tabs) -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-btn is-active" data-tab="home" aria-current="page">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 01-1.5 1.5H15v-6.5h-6v6.5H4.5A1.5 1.5 0 013 20v-9.5z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="room">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10V5l4 3h8l4-3v5a8 8 0 01-16 0z"/>
+          <circle cx="9.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="14.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+          <path d="M10.5 15c.9.7 2.1.7 3 0"/>
+        </svg>
+        <span>Kamar</span>
+        <span class="nav-badge" id="nav-room-badge" hidden>•</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="schedule">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3L2 6M19 3l3 3"/></svg>
+        <span>Jadwal</span>
+        <span class="nav-badge" id="nav-due-badge" hidden>!</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="profile">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V8M16 20V11M22 20V5"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- NEW v6: STUDIO AUDIO & LO-FI FOCUS MIXER MODAL                    -->
+    <!-- ================================================================ -->
+    <div class="modal-backdrop" id="audio-modal" hidden role="dialog" aria-modal="true" aria-labelledby="audio-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="audio-modal-title">Studio Musik &amp; Suara 🎵</h2>
+            <p class="card-sub">7 musik Lo-Fi &amp; suara alam stereo — 100% offline tanpa kuota!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-audio-modal" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="audio-vol-box">
+          <span>🔉 Volume Musik</span>
+          <input type="range" id="input-ambient-vol" min="10" max="100" value="55">
+          <strong id="ambient-vol-val">55%</strong>
+        </div>
+
+        <div class="audio-track-list" id="audio-track-list"></div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- NEW v6: 3-STEP WELCOME ONBOARDING WIZARD                          -->
+    <!-- ================================================================ -->
+    <div class="modal-backdrop ob-backdrop" id="onboarding-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ob-title">
+      <div class="modal-sheet ob-sheet">
+        <div class="ob-progress" aria-hidden="true">
+          <span class="ob-dot is-active" data-ob-dot="1"></span>
+          <span class="ob-dot" data-ob-dot="2"></span>
+          <span class="ob-dot" data-ob-dot="3"></span>
+        </div>
+
+        <div class="ob-step" id="ob-step-1">
+          <img class="ob-hero-art" src="./assets/art/welcome-hero.jpg" alt="Selamat datang di MeowMinum">
+          <h2 class="display-title ob-heading" id="ob-title">Halo! Kenalan Sama Kucing Minummu 🐾</h2>
+          <p class="ob-desc">MeowMinum bikin minum air tiap hari jadi seru, estetik, &amp; nggak pernah kelupaan lagi!</p>
+          <label class="field" style="margin-top: 12px; text-align: left;">
+            <span class="field-label">Kasih Nama Kucingmu</span>
+            <input type="text" id="ob-cat-name" maxlength="18" value="Mochi" placeholder="Mochi">
+          </label>
+          <div class="ob-mini-coats" id="ob-coat-row"></div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-ob-next-1" style="margin-top: 14px;">Lanjut →</button>
+        </div>
+
+        <div class="ob-step" id="ob-step-2" hidden>
+          <span class="section-eyebrow">Langkah 2 dari 3</span>
+          <h2 class="display-title ob-heading">Target Minum Harianmu 💧</h2>
+          <p class="ob-desc">Rekomendasi sehat dewasa minimal <strong>2,0 liter (8 gelas)</strong> per hari.</p>
+          <div class="chooser-grid" id="ob-target-grid" style="margin-top: 14px;">
+            <button type="button" class="chooser-opt" data-ob-target="1500"><strong>1,5 L</strong><span>Ringan</span></button>
+            <button type="button" class="chooser-opt is-selected" data-ob-target="2000"><em class="rec-tag">Sehat</em><strong>2,0 L</strong><span>8 gelas</span></button>
+            <button type="button" class="chooser-opt" data-ob-target="2500"><strong>2,5 L</strong><span>Aktif</span></button>
+            <button type="button" class="chooser-opt" data-ob-target="3000"><strong>3,0 L</strong><span>Sport</span></button>
+          </div>
+          <div class="tp-actions" style="margin-top: 18px;">
+            <button type="button" class="btn btn-soft" id="btn-ob-back-2">← Kembali</button>
+            <button type="button" class="btn btn-primary" id="btn-ob-next-2">Lanjut →</button>
+          </div>
+        </div>
+
+        <div class="ob-step" id="ob-step-3" hidden>
+          <span class="section-eyebrow">Langkah 3 dari 3</span>
+          <h2 class="display-title ob-heading">Pilih Latar Tema HD 🎨</h2>
+          <p class="ob-desc">Kamu bisa gonta-ganti kapan saja di tombol tema atas!</p>
+          <div class="theme-grid ob-theme-grid" id="ob-theme-grid" style="margin-top: 12px;"></div>
+          <div class="tp-actions" style="margin-top: 16px;">
+            <button type="button" class="btn btn-soft" id="btn-ob-back-3">← Kembali</button>
+            <button type="button" class="btn btn-primary" id="btn-ob-finish">🚀 Mulai Sekarang!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toko Aksesoris & Gacha Legendaris Modal -->
+    <div class="modal-backdrop" id="shop-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="shop-modal-title">Toko &amp; Gacha Kucing 🛍️</h2>
+            <p class="card-sub" id="shop-level-sub">Lv.1 Anak Kucing • 0/80 XP</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="shop-coin-badge">🪙 <strong id="coin-balance-shop">30</strong></span>
+            <button type="button" class="icon-close" id="btn-close-shop-modal" aria-label="Tutup">✕</button>
+          </div>
+        </div>
+
+        <div class="gacha-banner">
+          <img class="gacha-chest-thumb" src="./assets/art/gacha-chest.jpg" alt="">
+          <div class="gacha-banner-copy">
+            <strong>🎁 Kotak Misteri Legendaris</strong>
+            <span id="gacha-status-text">6 item eksklusif: Halo Emas, Topi Penyihir, MLG Shades, Sayap!</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-roll-gacha">🎲 50 🪙</button>
+        </div>
+
+        <div class="shop-tabs" id="shop-tabs" role="tablist">
+          <button type="button" class="tp-chip is-active" data-shop-filter="all">Semua</button>
+          <button type="button" class="tp-chip" data-shop-filter="roomDecor">🏠 Kamar</button>
+          <button type="button" class="tp-chip" data-shop-filter="gacha">✨ Gacha</button>
+          <button type="button" class="tp-chip" data-shop-filter="head">Topi</button>
+          <button type="button" class="tp-chip" data-shop-filter="eyes">Kacamata</button>
+          <button type="button" class="tp-chip" data-shop-filter="neck">Leher</button>
+          <button type="button" class="tp-chip" data-shop-filter="decor">Dekor</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+    </div>
+
+    <!-- Share Progress Card Modal -->
+    <div class="modal-backdrop" id="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 class="card-title display-title" id="share-modal-title">Kartu Progres Minum ✨</h2>
+          <button type="button" class="icon-close" id="btn-close-share-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub">Siap dibagikan ke WhatsApp Status atau Instagram Story!</p>
+        <div class="share-preview-box"><img id="share-preview-img" alt="Pratinjau Kartu Progres MeowMinum"></div>
+        <div class="tp-actions">
+          <button type="button" class="btn btn-soft" id="btn-share-download">💾 Simpan PNG</button>
+          <button type="button" class="btn btn-primary" id="btn-share-native">📤 Bagikan Sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Themed Time Picker Modal -->
+    <div class="modal-backdrop" id="time-modal" hidden role="dialog" aria-modal="true" aria-labelledby="time-modal-title">
+      <div class="modal-sheet time-modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 class="card-title display-title" id="time-modal-title">Pilih Jam Pengingat</h2>
+          <button type="button" class="icon-close" id="btn-close-time-modal" aria-label="Tutup">✕</button>
+        </div>
+        <div class="tp-clock-box">
+          <div class="tp-col">
+            <span class="tp-col-label">Jam</span>
+            <button type="button" class="tp-arrow" id="tp-hour-up" aria-label="Tambah 1 jam">▲</button>
+            <div class="tp-digit display-num" id="tp-hour-val">09</div>
+            <button type="button" class="tp-arrow" id="tp-hour-down" aria-label="Kurangi 1 jam">▼</button>
+          </div>
+          <div class="tp-colon display-num" aria-hidden="true">:</div>
+          <div class="tp-col">
+            <span class="tp-col-label">Menit</span>
+            <button type="button" class="tp-arrow" id="tp-min-up" aria-label="Tambah 5 menit">▲</button>
+            <div class="tp-digit display-num" id="tp-min-val">00</div>
+            <button type="button" class="tp-arrow" id="tp-min-down" aria-label="Kurangi 5 menit">▼</button>
+          </div>
+        </div>
+        <div class="tp-min-chips" id="tp-min-chips">
+          <button type="button" class="tp-chip" data-set-min="0">:00</button>
+          <button type="button" class="tp-chip" data-set-min="15">:15</button>
+          <button type="button" class="tp-chip" data-set-min="30">:30</button>
+          <button type="button" class="tp-chip" data-set-min="45">:45</button>
+          <button type="button" class="tp-chip" id="tp-min-plus1">+1 mnt</button>
+        </div>
+        <div class="tp-presets-wrap">
+          <span class="section-eyebrow">Jam Populer</span>
+          <div class="tp-preset-grid" id="tp-preset-grid">
+            <button type="button" class="tp-preset" data-preset-time="07:00">🌅 07:00</button>
+            <button type="button" class="tp-preset" data-preset-time="09:00">☀️ 09:00</button>
+            <button type="button" class="tp-preset" data-preset-time="11:30">🌤️ 11:30</button>
+            <button type="button" class="tp-preset" data-preset-time="13:00">🍱 13:00</button>
+            <button type="button" class="tp-preset" data-preset-time="15:30">🍵 15:30</button>
+            <button type="button" class="tp-preset" data-preset-time="18:00">🌇 18:00</button>
+            <button type="button" class="tp-preset" data-preset-time="20:00">🌙 20:00</button>
+            <button type="button" class="tp-preset" data-preset-time="21:30">✨ 21:30</button>
+          </div>
+        </div>
+        <div class="tp-actions">
+          <button type="button" class="btn btn-soft" id="btn-time-cancel">Batal</button>
+          <button type="button" class="btn btn-primary" id="btn-time-apply">✓ Pilih Jam Ini</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick HD Theme Gallery Modal -->
+    <div class="modal-backdrop" id="theme-modal" hidden role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 class="card-title display-title" id="theme-modal-title">Galeri 8 Tema HD 🎨</h2>
+          <button type="button" class="icon-close" id="btn-close-theme-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub">Langsung ganti ilustrasi lukisan HD &amp; suasana warna seluruh aplikasi!</p>
+        <div class="theme-grid" id="theme-modal-grid" style="margin-top: 12px;"></div>
+      </div>
+    </div>
+
+    <!-- Custom Bottle Modal -->
+    <div class="modal-backdrop" id="bottle-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bottle-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 class="card-title display-title" id="bottle-modal-title">Atur &amp; Tambah Botol</h2>
+          <button type="button" class="icon-close" id="btn-close-bottle-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub">Bikin tombol cepat untuk botol minum favoritmu (50 ml sampai 3.000 ml).</p>
+        <form class="bottle-form" id="bottle-form">
+          <div class="field">
+            <span class="field-label">Pilih Bentuk Wadah</span>
+            <div class="vessel-picker" id="emoji-picker" role="group" aria-label="Pilih bentuk wadah"></div>
+          </div>
+          <label class="field">
+            <span class="field-label">Nama Botol / Wadah</span>
+            <input type="text" id="input-bottle-name" maxlength="20" placeholder="Misal: Tumbler 1L" required>
+          </label>
+          <div class="field">
+            <div class="field-label-row">
+              <span class="field-label">Ukuran Volume (ml)</span>
+              <strong class="volume-preview display-num" id="bottle-ml-preview">600 ml</strong>
+            </div>
+            <input type="range" id="input-bottle-range" min="50" max="2000" step="50" value="600">
+            <div class="inline-input-row" style="margin-top: 6px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-modal-ml-minus">−100</button>
+              <input type="number" id="input-bottle-ml" min="50" max="3000" step="50" value="600" required>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-modal-ml-plus">+100</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">+ Simpan Botol ke Beranda</button>
+        </form>
+        <div class="modal-existing" id="modal-existing-wrap">
+          <div class="bottles-head" style="margin-top: 16px;">
+            <span class="section-eyebrow">Daftar Botol Kamu</span>
+            <button type="button" class="link-btn" id="btn-reset-bottles">Reset Default</button>
+          </div>
+          <ul class="manage-bottle-list" id="manage-bottle-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Target Reached / "Mau tambah target lagi?" Modal -->
+    <div class="modal-backdrop" id="raise-target-modal" hidden role="dialog" aria-modal="true" aria-labelledby="raise-target-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 class="card-title display-title" id="raise-target-title">Target Hari Ini Sudah Penuh! 🎉</h2>
+          <button type="button" class="icon-close" id="btn-close-raise-modal" aria-label="Tutup">✕</button>
+        </div>
+        <p class="card-sub" id="raise-target-desc">Kamu sudah mencapai 100% target harianmu. <strong>Mau tambah target minum lagi hari ini?</strong></p>
+        <div class="raise-options" id="raise-options">
+          <button type="button" class="raise-opt-btn" data-raise-ml="250"><strong>+250 ml</strong><span>1 gelas lagi</span></button>
+          <button type="button" class="raise-opt-btn" data-raise-ml="500"><strong>+500 ml</strong><span>0,5 liter lagi</span></button>
+          <button type="button" class="raise-opt-btn" data-raise-ml="1000"><strong>+1,0 L</strong><span>1 liter lagi</span></button>
+        </div>
+        <p class="raise-note">💡 Rekomendasi harian dewasa biasanya 2,0–3,5 L/hari (jangan berlebihan ya cuy!).</p>
+        <div class="tp-actions"><button type="button" class="btn btn-soft btn-full" id="btn-raise-enough">✓ Cukup, Sudah Penuh</button></div>
+      </div>
+    </div>
+
+    <!-- Snack / Tamagotchi Modal -->
+    <div class="modal-backdrop" id="snack-modal" hidden role="dialog" aria-modal="true" aria-labelledby="snack-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="snack-modal-title">Rawat &amp; Kasih Snack 🐟</h2>
+            <p class="card-sub">Jaga mood &amp; energi kucingmu biar selalu ceria + bonus XP!</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="shop-coin-badge">🪙 <strong id="coin-balance-snack">30</strong></span>
+            <button type="button" class="icon-close" id="btn-close-snack-modal" aria-label="Tutup">✕</button>
+          </div>
+        </div>
+        <div class="mood-meter-box">
+          <div class="diag-row"><strong>❤️ Mood &amp; Energi <span id="snack-cat-name">Mochi</span></strong><strong id="snack-mood-val">80%</strong></div>
+          <div class="water-meter" style="margin-top:6px;"><div class="water-fill" id="snack-mood-fill" style="width: 80%"></div></div>
+        </div>
+        <div class="shop-grid" id="snack-grid" style="margin-top: 12px;"></div>
+      </div>
+    </div>
+
+    <!-- Mini-Games Modal (Water Catcher + Memory Match) -->
+    <div class="modal-backdrop" id="minigame-modal" hidden role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="game-modal-title">Arcade Mini-Game 🎮</h2>
+            <p class="card-sub" id="game-sub-info">Rekor terbaik: 0 • Panen Koin Air &amp; XP!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-game-modal" aria-label="Tutup">✕</button>
+        </div>
+        <div class="sched-mode-tabs arcade-4-tabs" id="game-mode-tabs" style="margin-top: 10px;" role="tablist">
+          <button type="button" class="sched-mode-btn is-active" data-game-tab="catcher">💧 Tangkap</button>
+          <button type="button" class="sched-mode-btn" data-game-tab="memory">🃏 Memory</button>
+          <button type="button" class="sched-mode-btn" data-game-tab="runner">🏃 Runner</button>
+          <button type="button" class="sched-mode-btn" data-game-tab="flappy">🪽 Flappy</button>
+        </div>
+        <div id="game-catcher-pane">
+          <div class="game-stage-wrap">
+            <canvas id="game-canvas" width="360" height="390"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <strong class="display-title" id="game-overlay-title">Siap Panen Koin Air?</strong>
+              <p id="game-overlay-desc">Tangkap 💧 (+2) &amp; ⭐ (+5), hindari 🌶️ (-2) selama 25 detik!</p>
+              <button type="button" class="btn btn-primary" id="btn-game-start">▶ Mulai Main!</button>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button type="button" class="btn btn-soft" id="btn-game-left">◀ Kiri</button>
+            <button type="button" class="btn btn-soft" id="btn-game-right">Kanan ▶</button>
+          </div>
+        </div>
+        <div id="game-memory-pane" hidden>
+          <div class="memory-bar">
+            <span id="memory-moves-lbl">Langkah: 0</span>
+            <span id="memory-best-lbl">Rekor: —</span>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-memory-reset">↻ Acak Ulang</button>
+          </div>
+          <div class="memory-grid" id="memory-grid"></div>
+        </div>
+        <div id="game-runner-pane" hidden>
+          <div class="game-stage-wrap">
+            <canvas id="runner-canvas" width="360" height="270"></canvas>
+            <div class="game-overlay" id="runner-overlay">
+              <strong class="display-title" id="runner-overlay-title">Meow Runner 🏃</strong>
+              <p id="runner-overlay-desc">Tap layar buat lompat &amp; double-jump! Kumpulkan 💧 &amp; 🐟, hindari 🌶️ ☕!</p>
+              <button type="button" class="btn btn-primary" id="btn-runner-start">▶ Lari Sekarang!</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-runner-jump" style="margin-top: 10px;">⬆️ LOMPAT / DOUBLE JUMP</button>
+        </div>
+        <div id="game-flappy-pane" hidden>
+          <div class="game-stage-wrap">
+            <canvas id="flappy-canvas" width="360" height="300"></canvas>
+            <div class="game-overlay" id="flappy-overlay">
+              <strong class="display-title" id="flappy-overlay-title">Flappy Meow 🪽</strong>
+              <p id="flappy-overlay-desc">Tap layar buat kepakkan sayap lewati celah awan &amp; tangkap 💧!</p>
+              <button type="button" class="btn btn-primary" id="btn-flappy-start">▶ Terbang Sekarang!</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-flappy-flap" style="margin-top: 10px;">🪽 KEPAK SAYAP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- v8: Official Cat ID Card ("Kartu KTP Kucing") Modal -->
+    <div class="modal-backdrop" id="idcard-modal" hidden role="dialog" aria-modal="true" aria-labelledby="idcard-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="idcard-modal-title">Kartu KTP Kucing 🪪</h2>
+            <p class="card-sub">Kartu identitas resmi kucing hidrasimu — bisa disimpan &amp; di-share!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-idcard-modal" aria-label="Tutup">✕</button>
+        </div>
+        <div class="share-preview-box" style="margin-top:12px;">
+          <img id="idcard-preview-img" alt="Kartu KTP Kucing MeowMinum">
+        </div>
+        <div class="tp-actions">
+          <button type="button" class="btn btn-soft" id="btn-idcard-download">💾 Simpan PNG</button>
+          <button type="button" class="btn btn-primary" id="btn-idcard-share">📤 Bagikan WA/IG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- v7: Kebun Kucing (Cat Garden) Modal -->
+    <div class="modal-backdrop" id="garden-modal" hidden role="dialog" aria-modal="true" aria-labelledby="garden-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="garden-modal-title">Kebun Kucing 🌱</h2>
+            <p class="card-sub">Tiap catat minum air dapat +1 💧 Air Siram buat tumbuhin tanaman!</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="shop-coin-badge" id="garden-drops-badge">💧 0</span>
+            <button type="button" class="icon-close" id="btn-close-garden-modal" aria-label="Tutup">✕</button>
+          </div>
+        </div>
+
+        <div class="garden-stage">
+          <img class="garden-bg" src="./assets/themes/ghibli.jpg" alt="">
+          <div class="garden-pot-box">
+            <div class="garden-emoji" id="garden-stage-emoji">🌱</div>
+            <strong class="display-title" id="garden-plant-name">Sakura Mini</strong>
+            <div class="water-meter" style="width:100%;margin-top:6px;"><div class="water-fill" id="garden-prog-fill" style="width:0%"></div></div>
+            <span class="garden-prog-lbl" id="garden-prog-lbl">0 / 4 kali siram</span>
+          </div>
+        </div>
+
+        <div class="tp-actions" style="margin-top:12px;">
+          <button type="button" class="btn btn-primary" id="btn-water-plant">💧 Siram Tanaman (-1 💧)</button>
+          <button type="button" class="btn btn-primary" id="btn-harvest-plant" hidden>🌸 Panen Hadiah!</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="bottles-head" style="margin-bottom:8px;">
+            <span class="section-eyebrow">Pilih Bibit Tanaman</span>
+            <span class="count-pill" id="garden-harvest-count">0 panen</span>
+          </div>
+          <div class="shop-grid" id="garden-seed-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- v7: Cat Photo Booth & Pembuat Stiker WA Modal -->
+    <div class="modal-backdrop" id="booth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booth-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="booth-modal-title">Cat Photo Booth 📸</h2>
+            <p class="card-sub">Bikin foto &amp; stiker HD bareng kucingmu buat Story / WA!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-booth-modal" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="share-preview-box" style="margin-top:10px;">
+          <img id="booth-preview-img" alt="Pratinjau Cat Photo Booth">
+        </div>
+
+        <div style="margin-top:10px;">
+          <span class="section-eyebrow">Pilih Latar HD</span>
+          <div class="drink-type-row" id="booth-bg-row" style="margin-top:6px;"></div>
+        </div>
+
+        <div style="margin-top:4px;">
+          <span class="section-eyebrow">Pose Kucing</span>
+          <div class="shop-tabs" id="booth-pose-row" style="margin:6px 0 8px;">
+            <button type="button" class="tp-chip is-active" data-booth-pose="purr">😊 Purr</button>
+            <button type="button" class="tp-chip" data-booth-pose="paw">🐾 Dadah</button>
+            <button type="button" class="tp-chip" data-booth-pose="idle">🐱 Duduk</button>
+            <button type="button" class="tp-chip" data-booth-pose="sleep">💤 Bobo</button>
+          </div>
+        </div>
+
+        <div class="drink-type-row" id="booth-caption-row"></div>
+        <div class="diary-input-row" style="margin-top:4px;">
+          <input type="text" id="input-booth-caption" maxlength="36" value="Jangan lupa minum air cuy! 💧" placeholder="Tulis caption stiker...">
+        </div>
+
+        <div class="tp-actions">
+          <button type="button" class="btn btn-soft" id="btn-booth-download">💾 Simpan PNG</button>
+          <button type="button" class="btn btn-primary" id="btn-booth-share">📤 Bagikan WA/IG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pomodoro Focus Timer Modal -->
+    <div class="modal-backdrop" id="pomodoro-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pomo-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="pomo-modal-title">Pomodoro Fokus 🍅</h2>
+            <p class="card-sub">Fokus bareng kucing + musik Lo-Fi offline!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-pomo-modal" aria-label="Tutup">✕</button>
+        </div>
+        <div class="pomo-presets" id="pomo-presets">
+          <button type="button" class="tp-chip is-active" data-pomo-work="25" data-pomo-break="5">25/5 mnt</button>
+          <button type="button" class="tp-chip" data-pomo-work="50" data-pomo-break="10">50/10 mnt</button>
+          <button type="button" class="tp-chip" data-pomo-work="15" data-pomo-break="3">15/3 mnt</button>
+        </div>
+        <div class="pomo-clock-card">
+          <span class="pomo-phase-pill" id="pomo-phase-badge">🔥 Sesi Fokus</span>
+          <div class="pomo-clock display-num" id="pomo-clock-val">25:00</div>
+          <div class="water-meter" style="width:100%;"><div class="water-fill" id="pomo-bar-fill" style="width:0%"></div></div>
+          <p class="card-sub" id="pomo-reward-hint" style="margin-top:8px;">Selesai 1 sesi = +35 🪙 Koin Air &amp; +45 XP!</p>
+        </div>
+        <div class="goal-cap-bar" id="pomo-done-bar" hidden>
+          <div class="goal-cap-text"><strong>🎉 Sesi fokus selesai!</strong><span>Waktunya istirahat &amp; minum air segar~</span></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-pomo-drink">💧 +250 ml</button>
+        </div>
+        <div class="tp-actions">
+          <button type="button" class="btn btn-primary" id="btn-pomo-toggle">▶ Mulai Fokus</button>
+          <button type="button" class="btn btn-soft" id="btn-pomo-reset">↻ Reset</button>
+          <button type="button" class="btn btn-soft" id="btn-pomo-ambient" title="Pilih Musik Lo-Fi">🎵 Lo-Fi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Quests & 7-Day Login Check-In Modal -->
+    <div class="modal-backdrop" id="quests-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quests-modal-title">
+      <div class="modal-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title display-title" id="quests-modal-title">Misi &amp; Hadiah Harian 🎁</h2>
+            <p class="card-sub">Login tiap hari &amp; selesaikan misi buat panen Koin Air!</p>
+          </div>
+          <button type="button" class="icon-close" id="btn-close-quests-modal" aria-label="Tutup">✕</button>
+        </div>
+        <div class="checkin-section">
+          <div class="bottles-head" style="margin-bottom:8px;">
+            <span class="section-eyebrow">Absen Login 7 Hari</span>
+            <span class="count-pill" id="checkin-streak-lbl">Hari ke-1</span>
+          </div>
+          <div class="checkin-grid" id="checkin-grid"></div>
+          <button type="button" class="btn btn-primary btn-full btn-sm" id="btn-claim-checkin" style="margin-top:9px;">🎁 Klaim Hadiah Login Hari Ini</button>
+        </div>
+        <div style="margin-top: 16px;">
+          <span class="section-eyebrow">3 Misi Harian</span>
+          <div class="quests-list" id="quests-list" style="margin-top: 8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Top Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
