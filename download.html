@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0ea5e9">
+  <title>Download MeowMinum v9.5.0 — Living Pet Physics Engine</title>
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(180deg, #e0f5ff 0%, #fffaf4 45%, #ffffff 100%);
+      color: #172531;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 22px 18px 48px; }
+    .store-head { display: flex; gap: 16px; align-items: center; }
+    .app-icon {
+      width: 82px; height: 82px; border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.24);
+      object-fit: cover; flex: 0 0 auto;
+    }
+    h1 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: 26px; line-height: 1.15; }
+    .dev { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: #0284c7; }
+    .tag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: 999px; }
+
+    .metrics {
+      margin: 20px 0 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      text-align: center; padding: 12px 6px;
+      border-radius: 18px; background: #ffffff;
+      border: 1px solid #e2eef6;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.08);
+    }
+    .metrics strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 18px; }
+    .metrics span { font-size: 11px; color: #64748b; font-weight: 700; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 54px; border-radius: 18px; text-decoration: none;
+      font-weight: 800; font-size: 15.5px; transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff; box-shadow: 0 5px 0 #0369a1, 0 12px 24px rgba(14, 165, 233, 0.28);
+    }
+    .btn-soft { background: #f1f7fb; color: #0369a1; border: 1.5px solid #bae6fd; }
+
+    .hero-card {
+      margin-top: 22px; border-radius: 26px; overflow: hidden;
+      background: #fff; border: 1px solid #e2eef6;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    .hero-card img { width: 100%; display: block; max-height: 360px; object-fit: cover; }
+
+    h2 { margin: 24px 0 10px; font-family: 'Fredoka', sans-serif; font-size: 20px; }
+    .gallery {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .gallery img {
+      width: 148px; height: 196px; object-fit: cover; border-radius: 18px;
+      flex: 0 0 auto; scroll-snap-align: start;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .feat {
+      background: #fff; border: 1px solid #e2eef6; border-radius: 18px;
+      padding: 13px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .feat strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .feat span { font-size: 11.5px; color: #64748b; line-height: 1.35; display: block; }
+
+    .safe-box {
+      margin-top: 20px; padding: 14px 16px; border-radius: 18px;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; font-size: 12.5px; line-height: 1.45;
+    }
+    footer { margin-top: 26px; text-align: center; font-size: 12px; color: #64748b; }
+    footer a { color: #0284c7; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="store-head">
+      <img class="app-icon" src="./icons/icon-512.png" alt="MeowMinum" style="image-rendering:pixelated;">
+      <div>
+        <h1>MeowMinum Studio</h1>
+        <p class="dev">NurvyyMelon • Kesehatan &amp; Hidrasi</p>
+        <span class="tag">✨ v9.5.0 Living Pet Engine • 100% Gratis &amp; Tanpa Iklan</span>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div><strong>4.9 ★</strong><span>Rating Pengguna</span></div>
+      <div><strong id="dl-count">50+</strong><span>Total Unduhan</span></div>
+      <div><strong>~45 MB</strong><span>HD &amp; 10 Audio</span></div>
+    </div>
+
+    <div class="cta-stack">
+      <a class="btn btn-primary" href="https://github.com/NurvyyMelon/meow-minum/releases/latest/download/MeowMinum.apk">
+        ⬇️ Download &amp; Install APK Android (v9.5.0)
+      </a>
+      <a class="btn btn-soft" href="./index.html">
+        🌐 Buka Versi Web / iPhone Safari
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <img src="./assets/room/cat-room.jpg" alt="Kamar Kucing Interaktif MeowMinum">
+    </div>
+
+    <h2>🎨 8 Tema Ilustrasi Lukisan HD</h2>
+    <div class="gallery">
+      <img src="./assets/themes/aqua.jpg" alt="Aqua Sky Garden">
+      <img src="./assets/themes/sakura.jpg" alt="Sakura Blossom">
+      <img src="./assets/themes/kyoto.jpg" alt="Kyoto Golden Torii">
+      <img src="./assets/themes/tokyo.jpg" alt="Tokyo Lo-Fi Night">
+      <img src="./assets/themes/ghibli.jpg" alt="Hutan Ghibli">
+      <img src="./assets/themes/galaxy.jpg" alt="Galaxy Cosmic">
+      <img src="./assets/themes/berry.jpg" alt="Matcha Berry">
+      <img src="./assets/themes/pink.jpg" alt="Pink Kawaii">
+    </div>
+
+    <h2>✨ Fitur Unggulan v9.0.0</h2>
+    <div class="feat-grid">
+      <div class="feat"><strong>🎨 Desain Bento Glass Modern</strong><span>Ikon vektor studio bersih menyatu di tema terang maupun gelap — nol kartu tempelan!</span></div>
+      <div class="feat"><strong>🫧 Kamar Kucing Interaktif Penuh</strong><span>Pecahin gelembung sabun, lempar bola &amp; ikan, laser real-time, &amp; Combo Elus per-kucing!</span></div>
+      <div class="feat"><strong>🎹 Arcade 5 Game + Meow Piano</strong><span>Tangkap Air, Memory, Meow Runner, Flappy Meow, &amp; Meow Piano interaktif 3 lagu!</span></div>
+      <div class="feat"><strong>🎵 Dual-Layer Studio Audio (10 Trek)</strong><span>Mix 5 musik Lo-Fi/Waltz bareng 5 suara alam (Hujan, Perapian, Ombak, Purr) 100% offline!</span></div>
+      <div class="feat"><strong>📱 2 Widget Animasi (4×1 &amp; 4×2)</strong><span>Kucing pixel bergerak otomatis + tombol +250 ml &amp; +500 ml langsung di layar HP!</span></div>
+      <div class="feat"><strong>🪪 KTP Kucing, Kebun &amp; Jam Tidur</strong><span>Siram 5 tanaman ajaib, Kartu KTP Kucing HD, Mode Puasa 2-4-2 &amp; Jangan Ganggu!</span></div>
+    </div>
+
+    <div class="safe-box">
+      <strong>🛡️ 100% Aman &amp; Privasi Terjaga:</strong> Tidak butuh login, tidak ada iklan, tidak melacak lokasi/kontak, dan semua data tersimpan lokal di HP kamu sendiri. Pengguna v2.0–v5.0 bisa langsung timpa install tanpa kehilangan data!
+    </div>
+
+    <footer>
+      <p>Dibuat dengan 💙 oleh NurvyyMelon • <a href="./privacy.html">Kebijakan Privasi</a> • <a href="https://github.com/NurvyyMelon/meow-minum">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    fetch('https://api.github.com/repos/NurvyyMelon/meow-minum/releases')
+      .then((r) => r.json())
+      .then((rels) => {
+        if (!Array.isArray(rels)) return;
+        let total = 0;
+        for (const r of rels) {
+          for (const a of r.assets || []) {
+            if (a.name && a.name.endsWith('.apk')) total += a.download_count || 0;
+          }
+        }
+        if (total > 0) document.getElementById('dl-count').textContent = total + '+';
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
