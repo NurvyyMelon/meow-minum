@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg">
+
+    <!-- Real Native Animated Pixel-Cat Mascot (4-Frame Sprite Loop!) -->
+    <ViewFlipper
+        android:id="@+id/widget_cat_flipper"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:autoStart="true"
+        android:flipInterval="650">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/cat_widget_f1"
+            android:scaleType="fitCenter"
+            android:contentDescription="MeowMinum Cat" />
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/cat_widget_f2"
+            android:scaleType="fitCenter"
+            android:contentDescription="MeowMinum Cat Blink" />
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/cat_widget_f3"
+            android:scaleType="fitCenter"
+            android:contentDescription="MeowMinum Cat Wave" />
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/cat_widget_f4"
+            android:scaleType="fitCenter"
+            android:contentDescription="MeowMinum Cat Purr" />
+    </ViewFlipper>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mochi  •  0 hr"
+            android:textColor="#19242E"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 / 2.000 ml (0%)"
+            android:textColor="#0369A1"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp"
+            android:maxLines="1" />
+
+        <ProgressBar
+            android:id="@+id/widget_progress_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="5dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#0EA5E9"
+            android:progressBackgroundTint="#DCEFF8" />
+
+        <!-- Animated Rotating Cute Status Ticker -->
+        <ViewFlipper
+            android:id="@+id/widget_tip_flipper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:autoStart="true"
+            android:flipInterval="3600">
+
+            <TextView
+                android:id="@+id/widget_tip_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Meong! Yuk minum air cuy"
+                android:textColor="#5B6E7D"
+                android:textSize="10sp"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/widget_tip_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tap +250 ml biar makin segar!"
+                android:textColor="#5B6E7D"
+                android:textSize="10sp"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </ViewFlipper>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/widget_btn_drink"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:minWidth="74dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:text="+250 ml"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:background="@drawable/widget_btn_bg" />
+
+</LinearLayout>
